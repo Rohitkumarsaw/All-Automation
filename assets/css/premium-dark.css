@@ -1,0 +1,177 @@
+/* ==========================================================================
+   All Automation — macOS Liquid Glass + Premium RGB Spectrum Theme
+   ========================================================================== */
+
+html.dark {
+  --bg-obsidian: #03050a;
+  --rgb-cyan: #00f3ff;
+  --rgb-indigo: #6366f1;
+  --rgb-magenta: #ff00d4;
+  --rgb-emerald: #00ff9d;
+  --text-primary: #f8fafc;
+  --text-muted: rgba(226, 232, 240, 0.7);
+  color-scheme: dark;
+}
+
+/* Deep OLED Obsidian + Balanced RGB Ambient Glow */
+html.dark body {
+  background-color: var(--bg-obsidian) !important;
+  color: var(--text-primary) !important;
+  background-image:
+    radial-gradient(ellipse 60% 50% at 15% 20%, rgba(0, 243, 255, 0.18), transparent 65%),
+    radial-gradient(ellipse 55% 48% at 85% 22%, rgba(255, 0, 212, 0.16), transparent 65%),
+    radial-gradient(ellipse 60% 50% at 50% 92%, rgba(0, 255, 157, 0.13), transparent 65%),
+    linear-gradient(135deg, #03050a 0%, #080b18 50%, #03050a 100%) !important;
+  background-attachment: fixed !important;
+  overflow-x: hidden;
+}
+
+/* Animated RGB Hue Shift for Silk Wave */
+#aa-liquid-wave {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  display: none;
+}
+
+html.dark #aa-liquid-wave {
+  display: block;
+}
+
+@keyframes aaRgbWave {
+  0%, 100% {
+    transform: scale(1.04) translate(0, 0);
+    filter: hue-rotate(0deg);
+  }
+  50% {
+    transform: scale(1.08) translate(-1.2%, -1.2%);
+    filter: hue-rotate(42deg);
+  }
+}
+
+html.dark #aa-liquid-wave svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: aaRgbWave 20s ease-in-out infinite;
+  opacity: 0.9;
+}
+
+/* True macOS Liquid Glass Cards with Subtle RGB Rim Light */
+html.dark .liquid-glass {
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.10) 0%,
+    rgba(10, 14, 28, 0.42) 52%,
+    rgba(99, 102, 241, 0.08) 100%
+  ) !important;
+  backdrop-filter: blur(26px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(190%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-top-color: rgba(0, 243, 255, 0.42) !important;
+  border-right-color: rgba(255, 0, 212, 0.32) !important;
+  border-bottom-color: rgba(0, 255, 157, 0.28) !important;
+  border-left-color: rgba(99, 102, 241, 0.36) !important;
+  box-shadow:
+    0 20px 44px -18px rgba(0, 0, 0, 0.88),
+    inset 0 1px 1px rgba(255, 255, 255, 0.28),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.38) !important;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.28s ease,
+              box-shadow 0.28s ease !important;
+}
+
+html.dark .liquid-glass:hover {
+  box-shadow:
+    0 26px 52px -18px rgba(0, 0, 0, 0.94),
+    -6px 0 24px -10px rgba(0, 243, 255, 0.32),
+    6px 0 24px -10px rgba(255, 0, 212, 0.32),
+    inset 0 1px 2px rgba(255, 255, 255, 0.4) !important;
+}
+
+/* Liquid Glass Pill Navbar & Mobile Dock */
+html.dark .aa-pill-nav,
+html.dark .aa-bottom-dock {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(8, 12, 26, 0.72) 100%
+  ) !important;
+  backdrop-filter: blur(28px) saturate(195%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(195%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  box-shadow:
+    0 18px 40px -14px rgba(0, 0, 0, 0.88),
+    inset 0 1px 0 rgba(0, 243, 255, 0.32) !important;
+}
+
+/* Active Tab Highlight (RGB Gradient Glow) */
+html.dark .aa-pill-nav a.is-active,
+html.dark .aa-dock-item.is-active {
+  background: linear-gradient(135deg, rgba(0, 243, 255, 0.25), rgba(99, 102, 241, 0.28), rgba(255, 0, 212, 0.25)) !important;
+  color: #ffffff !important;
+  box-shadow:
+    0 0 0 1px rgba(0, 243, 255, 0.42),
+    0 0 18px -4px rgba(255, 0, 212, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+}
+
+/* Floating + Button (Glossy RGB) */
+html.dark .aa-fab-btn {
+  background: linear-gradient(135deg, #00f3ff 0%, #6366f1 50%, #ff00d4 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.42) !important;
+  box-shadow:
+    0 12px 28px -6px rgba(99, 102, 241, 0.6),
+    inset 0 1px 1px rgba(255, 255, 255, 0.45) !important;
+}
+
+/* Primary Buttons (Liquid RGB Spectrum) */
+html.dark .btn-primary {
+  background: linear-gradient(90deg, #00f3ff 0%, #6366f1 48%, #ff00d4 100%) !important;
+  background-size: 160% 100% !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.34) !important;
+  box-shadow:
+    0 10px 24px -8px rgba(0, 243, 255, 0.42),
+    0 0 18px -6px rgba(255, 0, 212, 0.42),
+    inset 0 1px 1px rgba(255, 255, 255, 0.4) !important;
+  transition: transform 0.22s ease, background-position 0.35s ease, box-shadow 0.22s ease !important;
+}
+
+html.dark .btn-primary:hover {
+  transform: translateY(-2px);
+  background-position: 100% 0 !important;
+  box-shadow:
+    0 14px 30px -6px rgba(255, 0, 212, 0.52),
+    0 0 24px -4px rgba(0, 243, 255, 0.48),
+    inset 0 1px 1px rgba(255, 255, 255, 0.48) !important;
+}
+
+/* Glass Inputs */
+html.dark .input-glass {
+  background: rgba(5, 8, 18, 0.62) !important;
+  backdrop-filter: blur(14px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  color: #ffffff !important;
+}
+
+html.dark .input-glass:focus {
+  outline: none !important;
+  border-color: rgba(0, 243, 255, 0.7) !important;
+  box-shadow: 0 0 0 3px rgba(0, 243, 255, 0.15), 0 0 16px -4px rgba(255, 0, 212, 0.35) !important;
+}
+
+/* Sleek RGB Scrollbar */
+html.dark ::-webkit-scrollbar { width: 8px; height: 8px; }
+html.dark ::-webkit-scrollbar-track { background: #03050a; }
+html.dark ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #00f3ff, #6366f1, #ff00d4, #00ff9d);
+  border-radius: 9999px;
+}
+
+html.dark .text-muted { color: var(--text-muted) !important; }
+html.dark ::selection { background: rgba(0, 243, 255, 0.28); color: #ffffff; }
