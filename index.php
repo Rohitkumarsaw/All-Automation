@@ -25,7 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_lead'])) {
 $services = $pdo->query("SELECT * FROM services WHERE status = 'active' ORDER BY sort_order ASC")->fetchAll();
 $faqs = $pdo->query("SELECT * FROM faqs WHERE is_active = 1 ORDER BY sort_order ASC")->fetchAll();
 
-$PAGE_TITLE = $SITE_NAME . ' — Simple, Fast Websites & Business Automation';
+$PAGE_TITLE = ($SITE_NAME ?? 'All Automation') . ' — Simple, Fast Websites & Business Automation';
 require_once __DIR__ . '/includes/header.php';
 ?>
 
