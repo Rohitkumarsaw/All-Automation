@@ -1,7 +1,7 @@
-CREATE DATABASE IF NOT EXISTS allautomation_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE allautomation_db;
+SET NAMES utf8mb4;
+SET FOREIGN_KEY_CHECKS=0;
 
-CREATE TABLE users (
+CREATE TABLE IF NOT EXISTS users (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(120) NOT NULL,
     email VARCHAR(160) NOT NULL UNIQUE,
@@ -13,7 +13,7 @@ CREATE TABLE users (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE TABLE leads (
+CREATE TABLE IF NOT EXISTS leads (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(120) NOT NULL,
     whatsapp VARCHAR(25) NOT NULL,
@@ -26,7 +26,7 @@ CREATE TABLE leads (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE TABLE services (
+CREATE TABLE IF NOT EXISTS services (
     id INT AUTO_INCREMENT PRIMARY KEY,
     title VARCHAR(150) NOT NULL,
     slug VARCHAR(150) NOT NULL UNIQUE,
@@ -38,7 +38,7 @@ CREATE TABLE services (
     status ENUM('active','inactive') DEFAULT 'active'
 );
 
-CREATE TABLE projects (
+CREATE TABLE IF NOT EXISTS projects (
     id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT NOT NULL,
     title VARCHAR(180) NOT NULL,
@@ -52,7 +52,7 @@ CREATE TABLE projects (
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
-CREATE TABLE milestones (
+CREATE TABLE IF NOT EXISTS milestones (
     id INT AUTO_INCREMENT PRIMARY KEY,
     project_id INT NOT NULL,
     title VARCHAR(180) NOT NULL,
@@ -61,7 +61,7 @@ CREATE TABLE milestones (
     FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE CASCADE
 );
 
-CREATE TABLE tickets (
+CREATE TABLE IF NOT EXISTS tickets (
     id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT NOT NULL,
     project_id INT DEFAULT NULL,
@@ -73,7 +73,7 @@ CREATE TABLE tickets (
     FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE SET NULL
 );
 
-CREATE TABLE ticket_replies (
+CREATE TABLE IF NOT EXISTS ticket_replies (
     id INT AUTO_INCREMENT PRIMARY KEY,
     ticket_id INT NOT NULL,
     user_id INT NOT NULL,
@@ -83,7 +83,7 @@ CREATE TABLE ticket_replies (
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
-CREATE TABLE invoices (
+CREATE TABLE IF NOT EXISTS invoices (
     id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT NOT NULL,
     project_id INT DEFAULT NULL,
@@ -97,7 +97,7 @@ CREATE TABLE invoices (
     FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE SET NULL
 );
 
-CREATE TABLE testimonials (
+CREATE TABLE IF NOT EXISTS testimonials (
     id INT AUTO_INCREMENT PRIMARY KEY,
     client_name VARCHAR(120) NOT NULL,
     company VARCHAR(150) DEFAULT NULL,
@@ -107,7 +107,7 @@ CREATE TABLE testimonials (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE TABLE faqs (
+CREATE TABLE IF NOT EXISTS faqs (
     id INT AUTO_INCREMENT PRIMARY KEY,
     question VARCHAR(255) NOT NULL,
     answer TEXT NOT NULL,
@@ -115,12 +115,12 @@ CREATE TABLE faqs (
     is_active TINYINT(1) DEFAULT 1
 );
 
-CREATE TABLE site_settings (
+CREATE TABLE IF NOT EXISTS site_settings (
     setting_key VARCHAR(100) PRIMARY KEY,
     setting_value TEXT
 );
 
-CREATE TABLE activity_logs (
+CREATE TABLE IF NOT EXISTS activity_logs (
     id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT DEFAULT NULL,
     action VARCHAR(120) NOT NULL,
@@ -151,3 +151,5 @@ INSERT INTO faqs (question, answer, sort_order) VALUES
 ('What is your typical delivery timeline?', 'Starter pages and single workflow automations typically take 1 to 2 weeks. Larger portals and ERP systems generally take 4 to 6 weeks.', 1),
 ('Do I get full ownership of the code and database?', 'Yes. Once milestones are completed, you retain full ownership of your source code and database.', 2),
 ('How does support work after launch?', 'We include 30 days of post-launch bug-fix support. Ongoing maintenance plans are available with target response times defined in your agreement.', 3);
+
+SET FOREIGN_KEY_CHECKS=1;
