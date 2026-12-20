@@ -33,6 +33,9 @@ if (!isset($PAGE_TITLE)) $PAGE_TITLE = $SITE_NAME . ' — Automation & Custom We
       <a href="/index.php#services" class="hover:opacity-80">Services</a>
         <a href="/index.php#our-works">Our Works</a>
       <a href="/ai-calling.php" class="hover:opacity-80">AI Calling</a>
+      <a href="/domains.php" class="hover:opacity-80">Domains</a>
+  <a href="/#comparison" class="text-sm font-medium hover:text-cyan-500 transition">Why Us</a>
+
       <a href="/roi.php" class="hover:opacity-80">ROI Calculator</a>
       <a href="/index.php#faq" class="hover:opacity-80">FAQ</a>
       <a href="/index.php#contact" class="hover:opacity-80">Contact</a>
@@ -57,6 +60,9 @@ if (!isset($PAGE_TITLE)) $PAGE_TITLE = $SITE_NAME . ' — Automation & Custom We
   <div id="mobileNav" class="hidden md:hidden max-w-7xl mx-auto mt-2 liquid-glass rounded-2xl p-4 space-y-2 text-sm font-medium">
     <a href="/index.php#services" onclick="toggleMobileNav()" class="block py-1.5">Services</a>
       <a href="/ai-calling.php" class="hover:opacity-80">AI Calling</a>
+    <a href="/domains.php" class="block py-1.5">Domains</a>
+    <a href="/#comparison" class="block py-1.5">Why Us</a>
+
     <a href="/roi.php" class="block py-1.5">ROI Calculator</a>
     <a href="/index.php#faq" onclick="toggleMobileNav()" class="block py-1.5">FAQ</a>
     <a href="/index.php#contact" onclick="toggleMobileNav()" class="block py-1.5">Contact</a>

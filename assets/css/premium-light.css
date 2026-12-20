@@ -154,3 +154,187 @@ html:not(.dark) ::-webkit-scrollbar-thumb {
 
 html:not(.dark) .text-muted { color: var(--text-muted-light) !important; }
 html:not(.dark) ::selection { background: rgba(56, 189, 248, 0.28); color: #0f172a; }
+
+/* === Light Theme Overrides for New 6-Section Layout === */
+html:not(.dark) #hero .text-white,
+html:not(.dark) #sandbox .text-white,
+html:not(.dark) #case-studies .text-white,
+html:not(.dark) #case-modal .text-white,
+html:not(.dark) #process .text-white,
+html:not(.dark) #pricing .text-white,
+html:not(.dark) #book-call .text-white {
+  color: #0f172a !important;
+}
+
+/* Keep dark text inside gradient CTA buttons */
+html:not(.dark) #hero .text-slate-950,
+html:not(.dark) #sandbox .text-slate-950,
+html:not(.dark) #case-studies .text-slate-950,
+html:not(.dark) #pricing .text-slate-950,
+html:not(.dark) #book-call .text-slate-950 {
+  color: #0f172a !important;
+}
+
+html:not(.dark) #hero .text-slate-200,
+html:not(.dark) #hero .text-slate-300,
+html:not(.dark) #sandbox .text-slate-200,
+html:not(.dark) #sandbox .text-slate-300,
+html:not(.dark) #case-studies .text-slate-200,
+html:not(.dark) #case-studies .text-slate-300,
+html:not(.dark) #case-modal .text-slate-200,
+html:not(.dark) #case-modal .text-slate-300,
+html:not(.dark) #process .text-slate-200,
+html:not(.dark) #process .text-slate-300,
+html:not(.dark) #pricing .text-slate-200,
+html:not(.dark) #pricing .text-slate-300,
+html:not(.dark) #book-call .text-slate-200,
+html:not(.dark) #book-call .text-slate-300 {
+  color: #334155 !important;
+}
+
+html:not(.dark) #hero .text-slate-400,
+html:not(.dark) #sandbox .text-slate-400,
+html:not(.dark) #case-studies .text-slate-400,
+html:not(.dark) #case-modal .text-slate-400,
+html:not(.dark) #process .text-slate-400,
+html:not(.dark) #pricing .text-slate-400,
+html:not(.dark) #book-call .text-slate-400 {
+  color: #64748b !important;
+}
+
+/* Frosted white glass cards instead of dark slate-900 cards */
+html:not(.dark) #hero .bg-slate-900\/60,
+html:not(.dark) #sandbox .bg-slate-900\/60,
+html:not(.dark) #case-studies .bg-slate-900\/60,
+html:not(.dark) #process .bg-slate-900\/60,
+html:not(.dark) #pricing .bg-slate-900\/60,
+html:not(.dark) #book-call .bg-slate-900\/70 {
+  background-color: rgba(255, 255, 255, 0.88) !important;
+  box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.10) !important;
+}
+
+html:not(.dark) #pricing .from-slate-900\/90 {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(241, 245, 249, 0.92)) !important;
+}
+
+html:not(.dark) #case-modal > div {
+  background-color: rgba(255, 255, 255, 0.98) !important;
+}
+
+/* Soft light surfaces for inner boxes, pills & inputs */
+html:not(.dark) #hero .bg-white\/5,
+html:not(.dark) #hero .bg-white\/\[0\.04\],
+html:not(.dark) #sandbox .bg-white\/5,
+html:not(.dark) #sandbox .bg-white\/\[0\.04\],
+html:not(.dark) #sandbox .bg-white\/\[0\.03\],
+html:not(.dark) #case-studies .bg-white\/5,
+html:not(.dark) #case-studies .bg-white\/\[0\.04\],
+html:not(.dark) #case-modal .bg-white\/5,
+html:not(.dark) #case-modal .bg-white\/\[0\.04\],
+html:not(.dark) #process .bg-white\/5,
+html:not(.dark) #pricing .bg-white\/5,
+html:not(.dark) #book-call .bg-white\/5,
+html:not(.dark) #book-call .bg-white\/\[0\.04\] {
+  background-color: rgba(15, 23, 42, 0.04) !important;
+}
+
+html:not(.dark) #book-call .bg-slate-950\/70,
+html:not(.dark) #book-call .bg-slate-950\/80 {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+/* Crisp light borders */
+html:not(.dark) #hero .border-white\/10,
+html:not(.dark) #hero .border-white\/15,
+html:not(.dark) #sandbox .border-white\/10,
+html:not(.dark) #sandbox .border-white\/15,
+html:not(.dark) #case-studies .border-white\/10,
+html:not(.dark) #case-studies .border-white\/15,
+html:not(.dark) #case-modal .border-white\/10,
+html:not(.dark) #case-modal .border-white\/15,
+html:not(.dark) #process .border-white\/10,
+html:not(.dark) #process .border-white\/15,
+html:not(.dark) #pricing .border-white\/10,
+html:not(.dark) #pricing .border-white\/15,
+html:not(.dark) #book-call .border-white\/10,
+html:not(.dark) #book-call .border-white\/15 {
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+
+/* Better accent contrast on light backgrounds */
+html:not(.dark) #hero .text-cyan-300,
+html:not(.dark) #sandbox .text-cyan-300,
+html:not(.dark) #case-studies .text-cyan-300,
+html:not(.dark) #case-modal .text-cyan-300,
+html:not(.dark) #process .text-cyan-300,
+html:not(.dark) #pricing .text-cyan-300,
+html:not(.dark) #book-call .text-cyan-300 {
+  color: #0284c7 !important;
+}
+
+html:not(.dark) #hero .text-purple-300,
+html:not(.dark) #sandbox .text-purple-300,
+html:not(.dark) #case-studies .text-purple-300,
+html:not(.dark) #case-modal .text-purple-300,
+html:not(.dark) #process .text-purple-300,
+html:not(.dark) #pricing .text-purple-300 {
+  color: #7c3aed !important;
+}
+
+html:not(.dark) #hero .text-emerald-300,
+html:not(.dark) #hero .text-emerald-400,
+html:not(.dark) #sandbox .text-emerald-300,
+html:not(.dark) #sandbox .text-emerald-400,
+html:not(.dark) #case-studies .text-emerald-400,
+html:not(.dark) #process .text-emerald-300,
+html:not(.dark) #pricing .text-emerald-300,
+html:not(.dark) #book-call .text-emerald-300 {
+  color: #059669 !important;
+}
+
+/* === Light Theme Fix for Admin Settings & Domain Orders === */
+html:not(.dark) .bg-slate-900\/60,
+html:not(.dark) .bg-slate-900\/70,
+html:not(.dark) .bg-slate-900\/80 {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+  color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+  box-shadow: 0 8px 24px -10px rgba(15, 23, 42, 0.08) !important;
+}
+
+html:not(.dark) .bg-slate-950\/70,
+html:not(.dark) .bg-slate-950\/80 {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.18) !important;
+}
+
+html:not(.dark) input,
+html:not(.dark) select,
+html:not(.dark) textarea {
+  color: #0f172a !important;
+}
+
+html:not(.dark) .border-white\/10,
+html:not(.dark) .border-white\/15 {
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+
+html:not(.dark) .text-white {
+  color: #0f172a !important;
+}
+
+html:not(.dark) .text-slate-300,
+html:not(.dark) .text-slate-400 {
+  color: #475569 !important;
+}
+
+html:not(.dark) .text-cyan-300 {
+  color: #0284c7 !important;
+}
+
+html:not(.dark) .text-emerald-300,
+html:not(.dark) .text-emerald-400 {
+  color: #059669 !important;
+}

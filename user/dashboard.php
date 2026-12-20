@@ -13,6 +13,7 @@ $projects = $projects->fetchAll();
 
 $PAGE_TITLE = 'Client Dashboard — ' . $SITE_NAME;
 require_once __DIR__ . '/../includes/header.php';
+
 ?>
 <section class="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-6">
   <div class="flex flex-wrap items-center justify-between gap-4">
@@ -21,6 +22,7 @@ require_once __DIR__ . '/../includes/header.php';
       <p class="text-xs text-muted">Client Portal — Apne projects, support tickets aur invoices yahan track karein.</p>
   <!-- PC-only Quick Navigation Pill Bar -->
   <div class="hidden md:flex flex-wrap items-center gap-2 pt-2">
+    <a href="/domains.php" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-gradient-to-r from-cyan-400 to-purple-500 text-slate-950 hover:opacity-90 transition">🔍 Search Domain</a>
     <a href="/user/projects.php" class="liquid-glass px-4 py-2 rounded-full text-xs font-semibold">Projects</a>
     <a href="/user/invoices.php" class="liquid-glass px-4 py-2 rounded-full text-xs font-semibold">Invoices</a>
     <a href="/user/tickets.php" class="liquid-glass px-4 py-2 rounded-full text-xs font-semibold">Tickets</a>

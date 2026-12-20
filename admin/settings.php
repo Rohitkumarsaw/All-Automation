@@ -1,6 +1,24 @@
 <?php
 require_once __DIR__ . '/../config/config.php';
 requireAdmin();
+if (!function_exists("get_setting")) {
+    function get_setting(string $key, string $default = ""): string {
+        global $pdo;
+        static $cache = null;
+        if ($cache === null) {
+            $cache = [];
+            try {
+                $stmt = $pdo->query("SELECT setting_key, setting_value FROM site_settings");
+                foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $row) {
+                    $cache[$row["setting_key"]] = (string)$row["setting_value"];
+                }
+            } catch (Throwable $e) {
+                $cache = [];
+            }
+        }
+        return (array_key_exists($key, $cache) && $cache[$key] !== "") ? $cache[$key] : $default;
+    }
+}
 $msg = '';
 $err = '';
 
@@ -13,7 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'location', 'gstin_udyam', 'office_hours', 'uptime_target',
             'footer_tagline', 'footer_note', 'footer_copyright',
             'social_instagram', 'social_facebook', 'social_youtube',
-            'social_telegram', 'social_linkedin', 'social_twitter', 'social_whatsapp_link'
+            'social_telegram', 'social_linkedin', 'social_github', 'tier_price_squad', 'tier_price_mvp', 'tier_price_advisory', 'social_instagram', 'social_gbp', 'social_twitter', 'social_whatsapp_link', 'razorpay_key_id', 'razorpay_key_secret', 'godaddy_pat', 'godaddy_env', 'agency_markup_percent', 'calcom_url'
         ];
         $stmt = $pdo->prepare("INSERT INTO site_settings (setting_key, setting_value) VALUES (?, ?) ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value)");
         foreach ($keys as $k) {
@@ -145,7 +163,7 @@ require_once __DIR__ . '/../includes/admin_header.php';
         </div>
         <div>
           <label class="block text-xs text-muted mb-1">WhatsApp Channel / Group URL</label>
-          <input type="url" name="social_whatsapp_link" value="<?= e(getSetting('social_whatsapp_link', '')) ?>" placeholder="https://whatsapp.com/channel/..." class="input-glass text-sm">
+          <input type="url" name="social_whatsapp_link" value="<?= e(getSetting('social_whatsapp_link', 'razorpay_key_id', 'razorpay_key_secret', 'godaddy_pat', 'godaddy_env', 'agency_markup_percent', 'calcom_url', '')) ?>" placeholder="https://whatsapp.com/channel/..." class="input-glass text-sm">
         </div>
         <div>
           <label class="block text-xs text-muted mb-1">Telegram URL</label>
@@ -157,7 +175,11 @@ require_once __DIR__ . '/../includes/admin_header.php';
         </div>
         <div>
           <label class="block text-xs text-muted mb-1">LinkedIn URL</label>
-          <input type="url" name="social_linkedin" value="<?= e(getSetting('social_linkedin', '')) ?>" placeholder="https://linkedin.com/in/..." class="input-glass text-sm">
+          <input type="url" name="social_linkedin" value="<?= e(getSetting('social_linkedin', 'social_github', 'tier_price_squad', 'tier_price_mvp', 'tier_price_advisory', 'social_instagram', 'social_gbp', '')) ?>" placeholder="https://linkedin.com/in/..." class="input-glass text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1.5">Google Business Profile URL (Local SEO)</label>
+          <input type="url" name="social_gbp" value="<?= e(getSetting('social_gbp', '')) ?>" placeholder="https://g.page/..." class="input-glass text-sm">
         </div>
         <div class="sm:col-span-2">
           <label class="block text-xs text-muted mb-1">X (Twitter) URL</label>
@@ -182,9 +204,96 @@ require_once __DIR__ . '/../includes/admin_header.php';
         <input type="text" name="footer_copyright" value="<?= e(getSetting('footer_copyright', '© ' . date('Y') . ' All Automation. All rights reserved.')) ?>" class="input-glass text-sm">
       </div>
     </div>
+    <!-- Service Tier Starting Prices -->
+    <div class="pt-4 border-t border-white/10">
+      <h3 class="text-sm font-semibold text-white mb-1">Service Tier Starting Prices</h3>
+      <p class="text-xs text-slate-400 mb-4">Yeh starting prices homepage/pricing section ke liye database mein save honge.</p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1.5">Dedicated Squad (Starting Price)</label>
+          <input type="text" name="tier_price_squad" value="<?= e(getSetting('tier_price_squad', '₹1,50,000/mo')) ?>" placeholder="e.g. ₹1,50,000/mo" class="input-glass text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1.5">Fixed-Scope MVP Build (Starting Price)</label>
+          <input type="text" name="tier_price_mvp" value="<?= e(getSetting('tier_price_mvp', '₹75,000')) ?>" placeholder="e.g. ₹75,000" class="input-glass text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1.5">Technical Advisory (Starting Price)</label>
+          <input type="text" name="tier_price_advisory" value="<?= e(getSetting('tier_price_advisory', '₹25,000/mo')) ?>" placeholder="e.g. ₹25,000/mo" class="input-glass text-sm">
+        </div>
+      </div>
+    </div>
+
 
     <button type="submit" class="btn-primary px-6 py-2.5 rounded-xl text-xs cursor-pointer">Save All Settings</button>
-  </form>
+  
+  <div class="rounded-2xl border border-white/15 bg-slate-900/60 p-6 space-y-4 mt-6">
+    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+      <div>
+        <h3 class="text-lg font-bold text-white">Razorpay, GoDaddy &amp; Booking APIs</h3>
+        <p class="text-xs text-slate-400">Stored securely in database. Leave blank to keep sandbox/mock mode active.</p>
+      </div>
+      <a href="domain-orders.php" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/25 transition">View Domain Orders →</a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div>
+        <label class="block text-xs font-medium text-slate-300 mb-1">Razorpay Key ID</label>
+        <input type="text" name="razorpay_key_id" value="<?= e(get_setting('razorpay_key_id', '')) ?>" placeholder="rzp_test_xxxxxxxx" class="w-full rounded-xl bg-slate-950/70 border border-white/15 px-3.5 py-2.5 text-sm text-white">
+      </div>
+      <div>
+        <label class="block text-xs font-medium text-slate-300 mb-1">Razorpay Key Secret</label>
+        <input type="password" name="razorpay_key_secret" value="<?= e(get_setting('razorpay_key_secret', '')) ?>" placeholder="Keep secret" class="w-full rounded-xl bg-slate-950/70 border border-white/15 px-3.5 py-2.5 text-sm text-white">
+      </div>
+      <div>
+        <label class="block text-xs font-medium text-slate-300 mb-1">GoDaddy PAT Token</label>
+        <input type="password" name="godaddy_pat" value="<?= e(get_setting('godaddy_pat', '')) ?>" placeholder="domains.domain:read & create" class="w-full rounded-xl bg-slate-950/70 border border-white/15 px-3.5 py-2.5 text-sm text-white">
+      </div>
+      <div>
+        <label class="block text-xs font-medium text-slate-300 mb-1">GoDaddy Environment</label>
+        <?php $gdEnv = get_setting('godaddy_env', 'OTE'); ?>
+        <select name="godaddy_env" class="w-full rounded-xl bg-slate-950/70 border border-white/15 px-3.5 py-2.5 text-sm text-white">
+          <option value="OTE" <?= $gdEnv === 'OTE' ? 'selected' : '' ?>>OTE (Sandbox Testing)</option>
+          <option value="PROD" <?= $gdEnv === 'PROD' ? 'selected' : '' ?>>PROD (Live Registration)</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-xs font-medium text-slate-300 mb-1">Agency Domain Markup (%)</label>
+        <input type="number" min="15" max="25" step="1" name="agency_markup_percent" value="<?= e(get_setting('agency_markup_percent', '20')) ?>" class="w-full rounded-xl bg-slate-950/70 border border-white/15 px-3.5 py-2.5 text-sm text-white">
+      </div>
+      <div>
+        <label class="block text-xs font-medium text-slate-300 mb-1">Cal.com / Calendly Booking URL</label>
+        <input type="url" name="calcom_url" value="<?= e(get_setting('calcom_url', '')) ?>" placeholder="https://cal.com/allautomation/discovery" class="w-full rounded-xl bg-slate-950/70 border border-white/15 px-3.5 py-2.5 text-sm text-white">
+      </div>
+    </div>
+          <div class="pt-6 border-t border-white/10 space-y-4">
+      <h3 class="text-sm font-semibold text-cyan-300">SMTP Email Settings (hello@allautomation.in)</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs mb-1 opacity-80">SMTP Host</label>
+          <input type="text" name="smtp_host" value="<?= e(get_setting("smtp_host", "")) ?>" placeholder="smtp.hostinger.com ya smtp.zoho.in" class="w-full rounded-xl bg-slate-950/70 border border-white/15 px-3 py-2 text-xs">
+        </div>
+        <div>
+          <label class="block text-xs mb-1 opacity-80">SMTP Port</label>
+          <input type="text" name="smtp_port" value="<?= e(get_setting("smtp_port", "465")) ?>" placeholder="465 ya 587" class="w-full rounded-xl bg-slate-950/70 border border-white/15 px-3 py-2 text-xs">
+        </div>
+        <div>
+          <label class="block text-xs mb-1 opacity-80">SMTP Username (Email)</label>
+          <input type="text" name="smtp_user" value="<?= e(get_setting("smtp_user", "hello@allautomation.in")) ?>" class="w-full rounded-xl bg-slate-950/70 border border-white/15 px-3 py-2 text-xs">
+        </div>
+        <div>
+          <label class="block text-xs mb-1 opacity-80">SMTP Password</label>
+          <input type="password" name="smtp_pass" value="<?= e(get_setting("smtp_pass", "")) ?>" placeholder="Email password" class="w-full rounded-xl bg-slate-950/70 border border-white/15 px-3 py-2 text-xs">
+        </div>
+      </div>
+    </div>
+    <div class="pt-4 border-t border-white/10 flex justify-end">
+      <button type="submit" class="px-6 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-cyan-400 to-purple-500 text-slate-950 hover:opacity-90 transition cursor-pointer">
+        Save API &amp; Razorpay Settings
+      </button>
+    </div>
+  </div>
+</form>
 </section>
 <section class="max-w-5xl mx-auto px-4 sm:px-6 pb-12">
   <form method="POST" class="liquid-glass rounded-3xl p-6 sm:p-8 space-y-4">

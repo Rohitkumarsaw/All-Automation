@@ -1,8 +1,24 @@
 <?php
-$DB_HOST = '127.0.0.1';
-$DB_NAME = 'allautomation_db';
-$DB_USER = 'root';
-$DB_PASS = '';
+$hostHeader = $_SERVER['HTTP_HOST'] ?? '';
+$isLocal = in_array($hostHeader, ['localhost', '127.0.0.1'])
+    || strpos($hostHeader, 'localhost:') === 0
+    || strpos($hostHeader, '127.0.0.1:') === 0
+    || strpos($hostHeader, '192.168.') === 0
+    || php_sapi_name() === 'cli-server';
+
+if ($isLocal) {
+    // Local MySQL (Zorin OS)
+    $DB_HOST = '127.0.0.1';
+    $DB_NAME = 'allautomation';
+    $DB_USER = 'root';
+    $DB_PASS = '';
+} else {
+    // InfinityFree Live
+    $DB_HOST = 'sql204.infinityfree.com';
+    $DB_NAME = 'if0_43681371_allautomation';
+    $DB_USER = 'if0_43681371';
+    $DB_PASS = 'Rohitkumar0614';
+}
 
 try {
     $pdo = new PDO(
@@ -16,5 +32,5 @@ try {
         ]
     );
 } catch (PDOException $e) {
-    die('Database connection failed. Please check config/db.php');
+    die('DB Error: ' . $e->getMessage());
 }

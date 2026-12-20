@@ -41,7 +41,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $PAGE_TITLE = 'Register — ' . $SITE_NAME;
-require_once __DIR__ . '/includes/header.php';
+?>
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register — All Automation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: "class" };</script>
+  <link rel="stylesheet" href="/assets/css/style.css?v=1797664087">
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png?v=1797664552">
+  <link rel="shortcut icon" type="image/png" href="/assets/img/favicon.png?v=1797664552">
+  <link rel="stylesheet" href="/assets/css/premium-dark.css?v=1797667974">
+  <link rel="stylesheet" href="/assets/css/premium-light.css?v=1797668056">
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4">
+<?php
 ?>
 <section class="max-w-md mx-auto px-4 py-14">
   <div class="liquid-glass rounded-3xl p-6 sm:p-8 space-y-5">
@@ -84,4 +103,54 @@ require_once __DIR__ . '/includes/header.php';
     </div>
   </div>
 </section>
-<?php require_once __DIR__ . '/includes/footer.php'; ?>
+<script>
+(function() {
+  const root = document.documentElement;
+  const oldBtn = document.getElementById("aaLoginThemeToggle");
+  if (oldBtn) oldBtn.remove();
+
+  const card = document.querySelector(".liquid-glass, form")?.closest(".liquid-glass, div[class*=\"rounded-\"]") || document.querySelector("form");
+  if (!card) return;
+
+  if (getComputedStyle(card).position === "static") {
+    card.style.position = "relative";
+  }
+
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.id = "aaLoginThemeToggle";
+  btn.setAttribute("aria-label", "Toggle Light/Dark Theme");
+  btn.title = "Switch Light / Dark Theme";
+  btn.style.cssText = "position:absolute;top:14px;right:14px;z-index:20;width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(148,163,184,0.35);background:rgba(255,255,255,0.65);box-shadow:0 4px 12px -4px rgba(0,0,0,0.15);font-size:14px;line-height:1;transition:all 0.2s ease;";
+
+  const icon = document.createElement("span");
+  icon.id = "aaLoginThemeIcon";
+  btn.appendChild(icon);
+  card.appendChild(btn);
+
+  function applyTheme(t) {
+    const isDark = t === "dark";
+    root.setAttribute("data-theme", t);
+    root.classList.toggle("dark", isDark);
+    if (document.body) document.body.classList.toggle("dark", isDark);
+    icon.textContent = isDark ? "☀️" : "🌙";
+    btn.style.background = isDark ? "rgba(15, 23, 42, 0.72)" : "rgba(255, 255, 255, 0.75)";
+    btn.style.borderColor = isDark ? "rgba(255, 255, 255, 0.2)" : "rgba(148, 163, 184, 0.35)";
+  }
+
+  const saved = localStorage.getItem("theme") || localStorage.getItem("aa_theme") || (root.classList.contains("dark") || root.getAttribute("data-theme") === "dark" ? "dark" : "light");
+  applyTheme(saved);
+
+  btn.addEventListener("click", function() {
+    const next = (root.classList.contains("dark") || root.getAttribute("data-theme") === "dark") ? "light" : "dark";
+    localStorage.setItem("theme", next);
+    localStorage.setItem("aa_theme", next);
+    if (typeof window.toggleTheme === "function") {
+      try { window.toggleTheme(); } catch (e) {}
+    }
+    applyTheme(next);
+  });
+})();
+</script>
+</body>
+</html>

@@ -96,6 +96,57 @@ function togglePassword(btn) {
     : `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>`;
 }
 </script>
+<script>
+(function() {
+  const root = document.documentElement;
+  // Remove old floating button if present
+  const oldBtn = document.getElementById("aaLoginThemeToggle");
+  if (oldBtn) oldBtn.remove();
+
+  // Locate the main login card
+  const card = document.querySelector(".liquid-glass, form")?.closest(".liquid-glass, div[class*=\"rounded-\"]") || document.querySelector("form");
+  if (!card) return;
+
+  if (getComputedStyle(card).position === "static") {
+    card.style.position = "relative";
+  }
+
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.id = "aaLoginThemeToggle";
+  btn.setAttribute("aria-label", "Toggle Light/Dark Theme");
+  btn.title = "Switch Light / Dark Theme";
+  btn.style.cssText = "position:absolute;top:14px;right:14px;z-index:20;width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(148,163,184,0.35);background:rgba(255,255,255,0.65);box-shadow:0 4px 12px -4px rgba(0,0,0,0.15);font-size:14px;line-height:1;transition:all 0.2s ease;";
+
+  const icon = document.createElement("span");
+  icon.id = "aaLoginThemeIcon";
+  btn.appendChild(icon);
+  card.appendChild(btn);
+
+  function applyTheme(t) {
+    const isDark = t === "dark";
+    root.setAttribute("data-theme", t);
+    root.classList.toggle("dark", isDark);
+    if (document.body) document.body.classList.toggle("dark", isDark);
+    icon.textContent = isDark ? "☀️" : "🌙";
+    btn.style.background = isDark ? "rgba(15, 23, 42, 0.72)" : "rgba(255, 255, 255, 0.75)";
+    btn.style.borderColor = isDark ? "rgba(255, 255, 255, 0.2)" : "rgba(148, 163, 184, 0.35)";
+  }
+
+  const saved = localStorage.getItem("theme") || localStorage.getItem("aa_theme") || (root.classList.contains("dark") || root.getAttribute("data-theme") === "dark" ? "dark" : "light");
+  applyTheme(saved);
+
+  btn.addEventListener("click", function() {
+    const next = (root.classList.contains("dark") || root.getAttribute("data-theme") === "dark") ? "light" : "dark";
+    localStorage.setItem("theme", next);
+    localStorage.setItem("aa_theme", next);
+    if (typeof window.toggleTheme === "function") {
+      try { window.toggleTheme(); } catch (e) {}
+    }
+    applyTheme(next);
+  });
+})();
+</script>
 </body>
 </html>
 

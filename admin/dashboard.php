@@ -43,6 +43,11 @@ require_once __DIR__ . '/../includes/admin_header.php';
     <div class="flex items-center justify-between">
       <h2 class="font-bold text-lg">Recent Leads</h2>
       <a href="/admin/leads.php" class="text-xs underline">Manage All</a>
+<div class="flex flex-wrap items-center gap-3 mb-6">
+  <a href="/admin/domain-orders.php" class="px-4 py-2 rounded-xl text-xs font-semibold bg-cyan-400 text-slate-950 hover:opacity-90 transition">Domain Orders →</a>
+  <a href="/admin/settings.php" class="px-4 py-2 rounded-xl text-xs font-semibold border border-slate-400/30 bg-white/10 hover:bg-white/20 transition">API &amp; Razorpay Settings</a>
+  <a href="/domains.php" target="_blank" class="px-4 py-2 rounded-xl text-xs font-semibold border border-slate-400/30 bg-white/10 hover:bg-white/20 transition">View Live Domain Page ↗</a>
+</div>
     </div>
     <?php if (empty($recentLeads)): ?>
       <p class="text-xs text-muted">Abhi koi lead nahi aayi hai.</p>

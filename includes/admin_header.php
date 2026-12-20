@@ -37,6 +37,7 @@ $currentAdminPage = basename($_SERVER['SCRIPT_NAME'] ?? '');
       <a href="/admin/services.php" class="hover:opacity-80">Services</a>
       <a href="/admin/faqs.php" class="hover:opacity-80">FAQs</a>
       <a href="/admin/tickets.php" class="<?= $currentAdminPage==='tickets.php'?'text-white':'' ?> hover:opacity-80">Tickets</a>
+      <a href="/admin/domain-orders.php" class="px-3 py-1.5 rounded-xl transition hover:bg-white/20 <?= basename($_SERVER["PHP_SELF"])==="domain-orders.php" ? "bg-white/40 font-semibold" : "" ?>">Domain Orders</a>
       <a href="/admin/settings.php" class="<?= $currentAdminPage==='settings.php'?'text-white':'' ?> hover:opacity-80">Settings</a>
     </nav>
 
@@ -59,6 +60,7 @@ $currentAdminPage = basename($_SERVER['SCRIPT_NAME'] ?? '');
     <a href="/admin/services.php" class="hover:opacity-80">Services</a>
       <a href="/admin/faqs.php" class="hover:opacity-80">FAQs</a>
       <a href="/admin/tickets.php" class="block py-1.5">Tickets</a>
+    <a href="/admin/domain-orders.php" class="block py-1.5">Domain Orders</a>
     <a href="/admin/settings.php" class="block py-1.5">Settings</a>
     <a href="/admin/logout.php" class="block py-1.5 text-red-400">Logout</a>
   </div>
