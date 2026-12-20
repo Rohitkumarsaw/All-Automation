@@ -20,6 +20,75 @@ if (!isset($PAGE_TITLE)) $PAGE_TITLE = $SITE_NAME . ' — Automation & Custom We
   <link rel="shortcut icon" type="image/png" href="/assets/img/favicon.png?v=1797664552">
   <link rel="stylesheet" href="/assets/css/premium-dark.css?v=1797667974">
   <link rel="stylesheet" href="/assets/css/premium-light.css?v=1797668056">
+<style id="aa-light-contrast-fix">
+  /* 1) Light mode: saare dark text classes ko crisp dark banao */
+  html:not([data-theme="dark"]):not(.dark) .text-white,
+  html[data-theme="light"] .text-white {
+    color: #0f172a !important;
+  }
+  html:not([data-theme="dark"]):not(.dark) .text-slate-100,
+  html:not([data-theme="dark"]):not(.dark) .text-slate-200,
+  html:not([data-theme="dark"]):not(.dark) .text-slate-300,
+  html:not([data-theme="dark"]):not(.dark) .text-slate-400,
+  html[data-theme="light"] .text-slate-300,
+  html[data-theme="light"] .text-slate-400 {
+    color: #334155 !important;
+  }
+
+  /* 2) Light mode: koi bhi dark slate/zinc/neutral card ya gradient card ko clean white frosted banao */
+  html:not([data-theme="dark"]):not(.dark) [class*="bg-slate-8"],
+  html:not([data-theme="dark"]):not(.dark) [class*="bg-slate-9"],
+  html:not([data-theme="dark"]):not(.dark) [class*="bg-zinc-9"],
+  html:not([data-theme="dark"]):not(.dark) [class*="bg-gray-9"],
+  html:not([data-theme="dark"]):not(.dark) [class*="bg-black"],
+  html:not([data-theme="dark"]):not(.dark) .bg-white\/5,
+  html:not([data-theme="dark"]):not(.dark) .bg-white\/10,
+  html[data-theme="light"] [class*="bg-slate-9"],
+  html:not([data-theme="dark"]):not(.dark) [class*="from-slate-8"],
+  html:not([data-theme="dark"]):not(.dark) [class*="from-slate-9"],
+  html:not([data-theme="dark"]):not(.dark) [class*="to-slate-9"],
+  html[data-theme="light"] [class*="from-slate-9"],
+  html[data-theme="light"] .bg-white\/5 {
+    background-color: rgba(255, 255, 255, 0.82) !important;
+    background-image: none !important;
+    border-color: rgba(15, 23, 42, 0.12) !important;
+  }
+
+  html:not([data-theme="dark"]):not(.dark) [class*="border-white/"] {
+    border-color: rgba(15, 23, 42, 0.12) !important;
+  }
+
+  /* 3) Solid/gradient colored buttons par text white hi rakho */
+  html:not([data-theme="dark"]):not(.dark) a[class*="from-"],
+  html:not([data-theme="dark"]):not(.dark) button[class*="from-"],
+  html:not([data-theme="dark"]):not(.dark) a[class*="bg-violet"],
+  html:not([data-theme="dark"]):not(.dark) a[class*="bg-purple"],
+  html:not([data-theme="dark"]):not(.dark) a[class*="bg-cyan"],
+  html:not([data-theme="dark"]):not(.dark) a[class*="bg-sky"],
+  html:not([data-theme="dark"]):not(.dark) a[class*="bg-blue"],
+  html:not([data-theme="dark"]):not(.dark) button[class*="bg-violet"],
+  html:not([data-theme="dark"]):not(.dark) button[class*="bg-purple"],
+  html:not([data-theme="dark"]):not(.dark) button[class*="bg-cyan"],
+  html:not([data-theme="dark"]):not(.dark) button[class*="bg-sky"],
+  html:not([data-theme="dark"]):not(.dark) button[class*="bg-blue"] {
+    color: #ffffff !important;
+  }
+
+  /* Light mode: light cyan/sky badge text ko crisp dark cyan banao */
+  html:not([data-theme="dark"]):not(.dark) .text-cyan-200,
+  html:not([data-theme="dark"]):not(.dark) .text-cyan-300,
+  html:not([data-theme="dark"]):not(.dark) .text-cyan-400,
+  html[data-theme="light"] .text-cyan-300,
+  html[data-theme="light"] .text-cyan-400 {
+    color: #0e7490 !important;
+  }
+  html:not([data-theme="dark"]):not(.dark) .text-sky-300,
+  html:not([data-theme="dark"]):not(.dark) .text-sky-400,
+  html[data-theme="light"] .text-sky-300,
+  html[data-theme="light"] .text-sky-400 {
+    color: #0369a1 !important;
+  }
+</style>
 </head>
 <body class="min-h-screen flex flex-col has-bottom-dock">
 
