@@ -7,3 +7,7 @@ config/domain_config.php
 *.env
 config/secrets.php
 uploads/leads.log
+
+logs/
+*.bak
+*.bak_rc

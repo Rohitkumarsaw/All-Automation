@@ -1,6 +1,7 @@
 <?php
 header('Content-Type: application/json');
 require_once __DIR__ . '/../config/config.php';
+require_once __DIR__ . '/../includes/resellerclub_api.php';
 
 if (!function_exists('get_setting')) {
     function get_setting(string $key, string $default = ''): string {
@@ -17,9 +18,10 @@ if (!function_exists('get_setting')) {
 }
 
 $data = json_decode(file_get_contents('php://input'), true) ?: [];
-$domain = trim($data['domain'] ?? '');
+$domain = strtolower(trim($data['domain'] ?? ''));
 $name = trim($data['name'] ?? '');
 $email = trim($data['email'] ?? '');
+$phone = preg_replace('/[^0-9]/', '', $data['phone'] ?? '9999999999');
 $amountInr = (float)($data['amount_inr'] ?? 0);
 $orderId = trim($data['orderId'] ?? '');
 $paymentId = trim($data['paymentId'] ?? '');
@@ -33,11 +35,10 @@ if ($domain === '' || $name === '' || $email === '') {
 }
 
 $keySecret = get_setting('razorpay_key_secret', '');
-$gdPat = get_setting('godaddy_pat', '');
-$gdEnv = strtoupper(get_setting('godaddy_env', 'OTE'));
-$apiMode = ($gdPat !== '' && $gdEnv === 'PROD') ? 'live' : 'sandbox';
+$rc = new ResellerClubAPI();
+$apiMode = ($rc->isConfigured() && $rc->getEnv() === 'LIVE') ? 'live' : 'sandbox';
 
-// Verify Razorpay signature if live/test keys are configured and it's not a sandbox payment
+// 1. Verify Razorpay signature if live/test keys are configured and it's not a sandbox payment
 if ($keySecret !== '' && strpos($paymentId, 'SANDBOX_') !== 0) {
     $expectedSig = hash_hmac('sha256', $orderId . '|' . $paymentId, $keySecret);
     if (!hash_equals($expectedSig, $signature)) {
@@ -50,45 +51,46 @@ if ($keySecret !== '' && strpos($paymentId, 'SANDBOX_') !== 0) {
 $status = 'paid';
 $msg = 'Domain order received in sandbox mode. Connect live registrar & payment keys in Admin Settings for real-time registration.';
 
-// Real registrar v3 registration if PAT is provided (Strictly server-side, white-label errors)
-if ($gdPat !== '') {
-    $baseUrl = ($gdEnv === 'PROD') ? 'https://api.godaddy.com' : 'https://api.ote-godaddy.com';
-    $idempotencyKey = 'aa-reg-' . hash('sha256', $domain . '|' . ($orderId ?: time()) . '|' . $email);
+// 2. Automated ResellerClub Customer Creation + Domain Registration + Default DNS
+if ($rc->isConfigured()) {
+    $custRes = $rc->createCustomer([
+        'email'   => $email,
+        'name'    => $name,
+        'company' => 'N/A',
+        'address' => trim($data['address'] ?? 'India'),
+        'city'    => trim($data['city'] ?? 'Kolkata'),
+        'state'   => trim($data['state'] ?? 'West Bengal'),
+        'country' => 'IN',
+        'zipcode' => trim($data['zipcode'] ?? '700001'),
+        'phone'   => $phone ?: '9999999999',
+    ]);
 
-    $payload = [
-        'domain' => $domain,
-        'period' => 1,
-        'renewAuto' => false,
-    ];
-    if ($quoteToken !== '') {
-        $payload['quoteToken'] = $quoteToken;
+    $customerId = 0;
+    if ($custRes['ok'] && is_numeric($custRes['data'])) {
+        $customerId = (int)$custRes['data'];
+    } elseif ($custRes['ok'] && isset($custRes['data']['customerid'])) {
+        $customerId = (int)$custRes['data']['customerid'];
     }
 
-    $ch = curl_init($baseUrl . '/v3/domains/registrations');
-    curl_setopt_array($ch, [
-        CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_POST => true,
-        CURLOPT_HTTPHEADER => [
-            'Authorization: Bearer ' . $gdPat,
-            'Content-Type: application/json',
-            'Idempotency-Key: ' . $idempotencyKey,
-        ],
-        CURLOPT_POSTFIELDS => json_encode($payload),
-    ]);
-    $raw = curl_exec($ch);
-    $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-    curl_close($ch);
+    if ($customerId > 0) {
+        // Default contact ID (can be mapped to a dedicated contact lookup/create call in live setup)
+        $contactId = (int)($data['contact_id'] ?? $customerId);
+        $regRes = $rc->registerDomain($domain, 1, $customerId, $contactId);
 
-    if ($httpCode >= 200 && $httpCode < 300) {
-        $status = 'registered';
-        $msg = "Domain {$domain} has been registered successfully!";
+        if ($regRes['ok']) {
+            $status = 'registered';
+            $msg = "Domain {$domain} has been registered successfully with default DNS configured!";
+        } else {
+            $status = 'paid';
+            $msg = "Payment received. Domain registration is queued for verification.";
+        }
     } else {
         $status = 'paid';
-        $msg = "Payment received. Domain registration is queued for manual verification (Code: {$httpCode}).";
+        $msg = "Payment received. Customer provisioning is queued for manual verification.";
     }
 }
 
-// Save order to domain_orders table
+// 3. Save order to domain_orders table
 try {
     $stmt = $pdo->prepare("INSERT INTO domain_orders (domain, buyer_name, buyer_email, amount_inr, period_years, quote_token, razorpay_order_id, razorpay_payment_id, status, api_mode, notes) VALUES (?, ?, ?, ?, 1, ?, ?, ?, ?, ?, ?)");
     $stmt->execute([$domain, $name, $email, $amountInr, $quoteToken, $orderId, $paymentId ?: ('SANDBOX_PAY_' . time()), $status, $apiMode, $msg]);
@@ -97,7 +99,7 @@ try {
     $dbOrderId = 'AA-DOM-' . strtoupper(substr(md5(time() . $domain), 0, 8));
 }
 
-// Send confirmation email from hello@allautomation.in
+// 4. Send white-label confirmation email from hello@allautomation.in
 $mailerFile = __DIR__ . '/../includes/mailer.php';
 if (file_exists($mailerFile)) {
     require_once $mailerFile;
@@ -117,10 +119,10 @@ if (file_exists($mailerFile)) {
 }
 
 echo json_encode([
-    'ok' => true,
+    'ok'        => true,
     'order_ref' => $dbOrderId,
-    'order_id' => $dbOrderId,
-    'status' => $status,
-    'mode' => $apiMode,
-    'message' => $msg . " (Order: {$dbOrderId})"
+    'order_id'  => $dbOrderId,
+    'status'    => $status,
+    'mode'      => $apiMode,
+    'message'   => $msg . " (Order: {$dbOrderId})"
 ]);

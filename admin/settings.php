@@ -31,7 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'location', 'gstin_udyam', 'office_hours', 'uptime_target',
             'footer_tagline', 'footer_note', 'footer_copyright',
             'social_instagram', 'social_facebook', 'social_youtube',
-            'social_telegram', 'social_linkedin', 'social_github', 'tier_price_squad', 'tier_price_mvp', 'tier_price_advisory', 'social_instagram', 'social_gbp', 'social_twitter', 'social_whatsapp_link', 'razorpay_key_id', 'razorpay_key_secret', 'godaddy_pat', 'godaddy_env', 'agency_markup_percent', 'calcom_url'
+            'social_telegram', 'social_linkedin', 'social_github', 'tier_price_squad', 'tier_price_mvp', 'tier_price_advisory', 'social_instagram', 'social_gbp', 'social_twitter', 'social_whatsapp_link', 'razorpay_key_id', 'razorpay_key_secret', 'rc_auth_userid', 'rc_api_key', 'rc_env', 'agency_markup_percent', 'calcom_url'
         ];
         $stmt = $pdo->prepare("INSERT INTO site_settings (setting_key, setting_value) VALUES (?, ?) ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value)");
         foreach ($keys as $k) {
@@ -163,7 +163,7 @@ require_once __DIR__ . '/../includes/admin_header.php';
         </div>
         <div>
           <label class="block text-xs text-muted mb-1">WhatsApp Channel / Group URL</label>
-          <input type="url" name="social_whatsapp_link" value="<?= e(getSetting('social_whatsapp_link', 'razorpay_key_id', 'razorpay_key_secret', 'godaddy_pat', 'godaddy_env', 'agency_markup_percent', 'calcom_url', '')) ?>" placeholder="https://whatsapp.com/channel/..." class="input-glass text-sm">
+          <input type="url" name="social_whatsapp_link" value="<?= e(getSetting('social_whatsapp_link', '')) ?>" placeholder="https://whatsapp.com/channel/..." class="input-glass text-sm">
         </div>
         <div>
           <label class="block text-xs text-muted mb-1">Telegram URL</label>
@@ -230,7 +230,7 @@ require_once __DIR__ . '/../includes/admin_header.php';
   <div class="rounded-2xl border border-white/15 bg-slate-900/60 p-6 space-y-4 mt-6">
     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
       <div>
-        <h3 class="text-lg font-bold text-white">Razorpay, GoDaddy &amp; Booking APIs</h3>
+        <h3 class="text-lg font-bold text-white">Razorpay, ResellerClub &amp; Booking APIs</h3>
         <p class="text-xs text-slate-400">Stored securely in database. Leave blank to keep sandbox/mock mode active.</p>
       </div>
       <a href="domain-orders.php" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/25 transition">View Domain Orders →</a>
@@ -246,15 +246,19 @@ require_once __DIR__ . '/../includes/admin_header.php';
         <input type="password" name="razorpay_key_secret" value="<?= e(get_setting('razorpay_key_secret', '')) ?>" placeholder="Keep secret" class="w-full rounded-xl bg-slate-950/70 border border-white/15 px-3.5 py-2.5 text-sm text-white">
       </div>
       <div>
-        <label class="block text-xs font-medium text-slate-300 mb-1">GoDaddy PAT Token</label>
-        <input type="password" name="godaddy_pat" value="<?= e(get_setting('godaddy_pat', '')) ?>" placeholder="domains.domain:read & create" class="w-full rounded-xl bg-slate-950/70 border border-white/15 px-3.5 py-2.5 text-sm text-white">
+        <label class="block text-xs font-medium text-slate-300 mb-1">ResellerClub Auth User ID</label>
+        <input type="text" name="rc_auth_userid" value="<?= e(get_setting('rc_auth_userid', '')) ?>" placeholder="e.g. 123456" class="w-full rounded-xl bg-slate-950/70 border border-white/15 px-3.5 py-2.5 text-sm text-white">
       </div>
       <div>
-        <label class="block text-xs font-medium text-slate-300 mb-1">GoDaddy Environment</label>
-        <?php $gdEnv = get_setting('godaddy_env', 'OTE'); ?>
-        <select name="godaddy_env" class="w-full rounded-xl bg-slate-950/70 border border-white/15 px-3.5 py-2.5 text-sm text-white">
-          <option value="OTE" <?= $gdEnv === 'OTE' ? 'selected' : '' ?>>OTE (Sandbox Testing)</option>
-          <option value="PROD" <?= $gdEnv === 'PROD' ? 'selected' : '' ?>>PROD (Live Registration)</option>
+        <label class="block text-xs font-medium text-slate-300 mb-1">ResellerClub API Key</label>
+        <input type="password" name="rc_api_key" value="<?= e(get_setting('rc_api_key', '')) ?>" placeholder="Paste API key (whitelist server IP)" class="w-full rounded-xl bg-slate-950/70 border border-white/15 px-3.5 py-2.5 text-sm text-white">
+      </div>
+      <div>
+        <label class="block text-xs font-medium text-slate-300 mb-1">ResellerClub Environment</label>
+        <?php $rcEnv = get_setting('rc_env', 'TEST'); ?>
+        <select name="rc_env" class="w-full rounded-xl bg-slate-950/70 border border-white/15 px-3.5 py-2.5 text-sm text-white">
+          <option value="TEST" <?= $rcEnv === 'TEST' ? 'selected' : '' ?>>TEST (Sandbox Testing)</option>
+          <option value="LIVE" <?= $rcEnv === 'LIVE' ? 'selected' : '' ?>>LIVE (Live Registration)</option>
         </select>
       </div>
       <div>

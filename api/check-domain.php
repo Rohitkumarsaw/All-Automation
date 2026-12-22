@@ -1,6 +1,7 @@
 <?php
 header('Content-Type: application/json');
 require_once __DIR__ . '/domain_helper.php';
+require_once __DIR__ . '/../includes/resellerclub_api.php';
 
 if (!domain_rate_limit_ok()) {
     http_response_code(429);
@@ -22,70 +23,73 @@ $tld = count($parts) > 1 ? end($parts) : 'com';
 $primary = $sld . '.' . $tld;
 
 $tlds = ['com', 'in', 'net', 'io', 'co'];
+if (!in_array($tld, $tlds, true)) {
+    array_unshift($tlds, $tld);
+}
+
 $baseWholesaleInr = [
     'com' => 920,
     'in'  => 550,
     'net' => 1050,
     'io'  => 3600,
     'co'  => 2400,
+    'org' => 1100,
+    'ai'  => 6500,
 ];
 
-if (DOMAIN_USE_MOCK) {
+$rc = new ResellerClubAPI();
+
+// Sandbox / Mock fallback when ResellerClub API keys are not configured yet
+if (!$rc->isConfigured()) {
     $results = [];
     foreach ($tlds as $ext) {
         $d = $sld . '.' . $ext;
         $taken = (crc32($d) % 5 === 0);
         $results[] = [
-            'domain' => $d,
-            'available' => !$taken,
-            'price_inr' => apply_agency_markup($baseWholesaleInr[$ext] ?? 1100),
+            'domain'       => $d,
+            'available'    => !$taken,
+            'price_inr'    => apply_agency_markup($baseWholesaleInr[$ext] ?? 1100),
             'period_years' => 1,
         ];
     }
     echo json_encode([
-        'ok' => true,
-        'mode' => 'sandbox',
-        'query' => $primary,
+        'ok'      => true,
+        'mode'    => 'sandbox',
+        'query'   => $primary,
         'results' => $results,
     ]);
     exit;
 }
 
-// Real GoDaddy v3 calls
-$availRes = godaddy_request('GET', '/v3/domains/check-availability?domains=' . urlencode($primary));
-$suggRes  = godaddy_request('GET', '/v3/domains/suggestions?query=' . urlencode($sld) . '&limit=5');
-
+// Live ResellerClub Availability API call
+$availRes = $rc->checkAvailability($sld, $tlds);
 $results = [];
-if ($availRes['status'] === 200 && !empty($availRes['data']['domains'])) {
-    foreach ($availRes['data']['domains'] as $item) {
-        $d = $item['domain'] ?? $primary;
-        $ext = pathinfo($d, PATHINFO_EXTENSION);
-        $wholesale = isset($item['price']) ? ((float)$item['price'] / 1000000) * 84 : ($baseWholesaleInr[$ext] ?? 1100);
+
+if ($availRes['ok'] && is_array($availRes['data'])) {
+    foreach ($tlds as $ext) {
+        $d = $sld . '.' . $ext;
+        $status = strtolower($availRes['data'][$d]['status'] ?? 'unknown');
+        $available = ($status === 'available');
         $results[] = [
-            'domain' => $d,
-            'available' => (bool)($item['available'] ?? false),
-            'price_inr' => apply_agency_markup($wholesale),
+            'domain'       => $d,
+            'available'    => $available,
+            'status'       => $status,
+            'price_inr'    => apply_agency_markup($baseWholesaleInr[$ext] ?? 1100),
             'period_years' => 1,
         ];
     }
-}
-if ($suggRes['status'] === 200 && is_array($suggRes['data'])) {
-    foreach (array_slice($suggRes['data'], 0, 5) as $s) {
-        $d = $s['domain'] ?? '';
-        if (!$d || $d === $primary) continue;
-        $ext = pathinfo($d, PATHINFO_EXTENSION);
-        $results[] = [
-            'domain' => $d,
-            'available' => true,
-            'price_inr' => apply_agency_markup($baseWholesaleInr[$ext] ?? 1100),
-            'period_years' => 1,
-        ];
-    }
+    echo json_encode([
+        'ok'      => true,
+        'mode'    => strtolower($rc->getEnv()),
+        'query'   => $primary,
+        'results' => $results,
+    ]);
+    exit;
 }
 
+// Graceful API error handling
+http_response_code(502);
 echo json_encode([
-    'ok' => true,
-    'mode' => 'live',
-    'query' => $primary,
-    'results' => $results,
+    'ok'    => false,
+    'error' => $availRes['error'] ?? 'Could not check domain availability right now.',
 ]);

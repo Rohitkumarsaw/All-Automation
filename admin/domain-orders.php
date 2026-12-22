@@ -53,8 +53,8 @@ foreach ($orders as $o) {
 }
 
 $csrfVal = function_exists('csrf_token') ? csrf_token() : ($_SESSION['csrf_token'] ?? '');
-$gdPat = function_exists('get_setting') ? get_setting('godaddy_pat', '') : '';
-$gdEnv = function_exists('get_setting') ? get_setting('godaddy_env', 'OTE') : 'OTE';
+$gdPat = function_exists('get_setting') ? get_setting('rc_api_key', '') : '';
+$gdEnv = function_exists('get_setting') ? get_setting('rc_env', 'TEST') : 'OTE';
 
 require_once __DIR__ . '/../includes/admin_header.php';
 ?>
