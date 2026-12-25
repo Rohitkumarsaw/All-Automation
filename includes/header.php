@@ -87,7 +87,7 @@ if (!isset($PAGE_TITLE)) $PAGE_TITLE = $SITE_NAME . ' — Automation & Custom We
     color: #0369a1 !important;
   }
 </style>
-<link rel="stylesheet" href="/assets/css/aa-master-theme.css?v=47">
+<link rel="stylesheet" href="/assets/css/aa-master-theme.css?v=54">
 <script src="/assets/js/star-rain.js?v=36" defer></script>
 </head>
 <body class="min-h-screen flex flex-col has-bottom-dock">

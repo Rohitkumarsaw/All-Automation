@@ -129,7 +129,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     .text-muted-custom { color: var(--text-muted); }
     .link-custom { color: var(--link); }
   </style>
-<link rel="stylesheet" href="/assets/css/aa-master-theme.css?v=47">
+<link rel="stylesheet" href="/assets/css/aa-master-theme.css?v=54">
 </head>
 <body class="min-h-screen flex items-center justify-center p-4">
   <div class="relative w-full max-w-md auth-card rounded-3xl p-8 space-y-6">

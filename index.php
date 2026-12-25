@@ -1683,5 +1683,199 @@ updateRoiCalc();
   </div>
 </section>
 <?php include __DIR__ . '/includes/aeo-comparison.php'; ?>
+<!-- === CONTACT SECTION (All Automation) === -->
+<?php
+$aa_c_badge    = function_exists("get_setting") ? get_setting("contact_badge", "ALL AUTOMATION • Get In Touch") : "ALL AUTOMATION • Get In Touch";
+$aa_c_title    = function_exists("get_setting") ? get_setting("contact_title", "Let’s Build Something Smart Together") : "Let’s Build Something Smart Together";
+$aa_c_subtitle = function_exists("get_setting") ? get_setting("contact_subtitle", "Custom web apps, mobile apps, ya AI automation workflows ke liye message drop karo—24 hours ke andar reply mil jayega.") : "Custom web apps, mobile apps, ya AI automation workflows ke liye message drop karo—24 hours ke andar reply mil jayega.";
+$aa_c_email    = function_exists("get_setting") ? get_setting("business_email", "contact@allautomation.in") : "contact@allautomation.in";
+$aa_c_sla      = function_exists("get_setting") ? get_setting("contact_sla", "Usually within 24 hours (Mon – Sat)") : "Usually within 24 hours (Mon – Sat)";
+$aa_c_ig       = ltrim(function_exists("get_setting") ? get_setting("social_instagram_handle", "rs_studioz_14") : "rs_studioz_14", "@");
+$aa_c_call     = function_exists("get_setting") ? get_setting("contact_call_text", "Apne project ki requirements share karo aur free technical roadmap pao.") : "Apne project ki requirements share karo aur free technical roadmap pao.";
+?>
+<section id="contact" class="aa-contact-section" aria-label="Contact Us">
+  <div class="aa-contact-container">
+    <div class="aa-contact-header">
+      <span class="aa-contact-badge"><?= e($aa_c_badge) ?></span>
+      <h2 class="aa-contact-title"><?= e($aa_c_title) ?></h2>
+      <p class="aa-contact-subtitle"><?= e($aa_c_subtitle) ?></p>
+    </div>
+
+    <div class="aa-contact-grid">
+      <!-- Left: Quick Contact Info Cards -->
+      <div class="aa-contact-info">
+        <div class="aa-contact-card">
+          <div class="aa-contact-icon">📧</div>
+          <div>
+            <h3>Email</h3>
+            <a href="mailto:<?= e($aa_c_email) ?>"><?= e($aa_c_email) ?></a>
+          </div>
+        </div>
+
+        <div class="aa-contact-card">
+          <div class="aa-contact-icon">⚡</div>
+          <div>
+            <h3>Response SLA</h3>
+            <p><?= e($aa_c_sla) ?></p>
+          </div>
+        </div>
+
+        <div class="aa-contact-card">
+          <div class="aa-contact-icon">🌐</div>
+          <div>
+            <h3>Connect Online</h3>
+            <p>Instagram: <a href="https://instagram.com/<?= e($aa_c_ig) ?>" target="_blank" rel="noopener">@<?= e($aa_c_ig) ?></a></p>
+          </div>
+        </div>
+
+        <div class="aa-contact-card">
+          <div class="aa-contact-icon">🚀</div>
+          <div>
+            <h3>Discovery Call</h3>
+            <p><?= e($aa_c_call) ?></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Live DB Contact Form -->
+      <form class="aa-contact-form" id="aaContactForm" action="/api/contact_submit.php" method="POST">
+        <div id="aaContactStatus" class="hidden" style="padding:10px 14px;border-radius:12px;font-size:13px;font-weight:600;"></div>
+
+        <div class="aa-form-row">
+          <div class="aa-form-group">
+            <label for="aa_name">Full Name</label>
+            <input type="text" id="aa_name" name="name" placeholder="Apna naam likho" required>
+          </div>
+          <div class="aa-form-group">
+            <label for="aa_email">Email Address</label>
+            <input type="email" id="aa_email" name="email" placeholder="you@example.com" required>
+          </div>
+        </div>
+
+        <div class="aa-form-group">
+          <label for="aa_service">Service Needed</label>
+          <select id="aa_service" name="service">
+            <option value="Custom Website / Web App">Custom Website / Web App</option>
+            <option value="Mobile App (Android / Flutter)">Mobile App (Android / Flutter)</option>
+            <option value="AI Automation & Voice Agent">AI Automation & Voice Agent</option>
+            <option value="Domain & Hosting Setup">Domain & Hosting Setup</option>
+            <option value="Other Inquiry">Other Inquiry</option>
+          </select>
+        </div>
+
+        <div class="aa-form-group">
+          <label for="aa_message">Project Details</label>
+          <textarea id="aa_message" name="message" rows="4" placeholder="Apne project ya automation requirement ke baare mein thoda batao..." required></textarea>
+        </div>
+
+        <button type="submit" id="aaContactBtn" class="aa-contact-submit">Send Message →</button>
+      </form>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  const form = document.getElementById("aaContactForm");
+  if (!form) return;
+  form.addEventListener("submit", async function(e){
+    e.preventDefault();
+    const btn = document.getElementById("aaContactBtn");
+    const box = document.getElementById("aaContactStatus");
+    btn.disabled = true;
+    btn.textContent = "Sending...";
+    box.className = "hidden";
+    try {
+      const res = await fetch("/api/contact_submit.php", { method: "POST", body: new FormData(form) });
+      const data = await res.json();
+      box.className = "";
+      box.style.display = "block";
+      if (data.ok) {
+        box.style.background = "rgba(16,185,129,0.16)";
+        box.style.border = "1px solid rgba(16,185,129,0.45)";
+        box.style.color = "#34d399";
+        box.textContent = data.message || "Message sent successfully!";
+        form.reset();
+      } else {
+        box.style.background = "rgba(239,68,68,0.16)";
+        box.style.border = "1px solid rgba(239,68,68,0.45)";
+        box.style.color = "#f87171";
+        box.textContent = data.error || "Something went wrong.";
+      }
+    } catch (err) {
+      box.className = "";
+      box.style.display = "block";
+      box.style.background = "rgba(239,68,68,0.16)";
+      box.style.border = "1px solid rgba(239,68,68,0.45)";
+      box.style.color = "#f87171";
+      box.textContent = "Network error. Please try again.";
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Send Message →";
+    }
+  });
+})();
+</script>
+<!-- === /CONTACT SECTION === -->
+
 <?php require_once __DIR__ . '/includes/footer.php'; ?>
 
+
+
+
+<script id="aaContactToastScript">
+(function(){
+  function showAAToast(text, isError) {
+    var existing = document.getElementById("aaToastBanner");
+    if (existing) existing.remove();
+    var toast = document.createElement("div");
+    toast.id = "aaToastBanner";
+    toast.className = "aa-toast" + (isError ? " is-error" : " is-success");
+    toast.textContent = text;
+    document.body.appendChild(toast);
+    requestAnimationFrame(function(){ toast.classList.add("is-visible"); });
+    setTimeout(function(){
+      toast.classList.remove("is-visible");
+      setTimeout(function(){ toast.remove(); }, 300);
+    }, 3500);
+  }
+
+  document.addEventListener("submit", async function(e){
+    var form = e.target;
+    if (!form || form.id !== "aaContactForm") return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+
+    var btn = form.querySelector("button[type=\"submit\"]") || document.getElementById("aaContactBtn");
+    var box = document.getElementById("aaContactStatus");
+    if (btn) { btn.disabled = true; btn.textContent = "Sending..."; }
+    if (box) { box.className = "hidden"; box.style.display = "none"; }
+
+    try {
+      var res = await fetch("/api/contact_submit.php", {
+        method: "POST",
+        body: new FormData(form)
+      });
+      var data = await res.json();
+      if (data && data.ok) {
+        showAAToast("Submitted! " + (data.message || "Your message has been sent."), false);
+        if (box) {
+          box.className = "";
+          box.style.display = "block";
+          box.style.background = "rgba(16,185,129,0.16)";
+          box.style.border = "1px solid rgba(16,185,129,0.45)";
+          box.style.color = "#34d399";
+          box.textContent = data.message || "Submitted! We will get back to you within 24 hours.";
+        }
+        form.reset();
+      } else {
+        var errMsg = (data && data.error) ? data.error : "Could not submit message.";
+        showAAToast(errMsg, true);
+      }
+    } catch (err) {
+      showAAToast("Network error. Please try again.", true);
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = "Send Message →"; }
+    }
+  }, true);
+})();
+</script>

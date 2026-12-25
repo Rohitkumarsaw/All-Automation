@@ -358,7 +358,7 @@ if ($from === 'admin' || strpos($ref, '/admin/') !== false) {
       .summary-box { width: 100%; }
     }
   </style>
-<link rel="stylesheet" href="/assets/css/aa-master-theme.css?v=47">
+<link rel="stylesheet" href="/assets/css/aa-master-theme.css?v=54">
 </head>
 <body>
 

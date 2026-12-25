@@ -16,7 +16,7 @@ $currentAdminPage = basename($_SERVER['SCRIPT_NAME'] ?? '');
   <link rel="stylesheet" href="/assets/css/style.css?v=1797664087">
     <link rel="icon" type="image/png" href="/assets/img/favicon.png?v=1797664552">
   <link rel="shortcut icon" type="image/png" href="/assets/img/favicon.png?v=1797664552">
-<link rel="stylesheet" href="/assets/css/aa-master-theme.css?v=47">
+<link rel="stylesheet" href="/assets/css/aa-master-theme.css?v=54">
 <script src="/assets/js/star-rain.js?v=36" defer></script>
 </head>
 <body class="min-h-screen flex flex-col has-bottom-dock">
@@ -31,6 +31,7 @@ $currentAdminPage = basename($_SERVER['SCRIPT_NAME'] ?? '');
     <nav class="hidden md:flex items-center gap-5 text-xs font-semibold text-muted aa-pill-nav">
       <a href="/admin/dashboard.php" class="<?= $currentAdminPage==='dashboard.php'?'text-white':'' ?> hover:opacity-80">Dashboard</a>
       <a href="/admin/leads.php" class="<?= $currentAdminPage==='leads.php'?'text-white':'' ?> hover:opacity-80">Leads</a>
+      <a href="/admin/messages.php" class="<?= $currentAdminPage==='messages.php'?'text-white':'' ?> hover:opacity-80">Messages</a>
       <a href="/admin/projects.php" class="<?= $currentAdminPage==='projects.php'?'text-white':'' ?> hover:opacity-80">Projects</a>
       <a href="/admin/works.php">Our Works</a>
       <a href="/admin/invoices.php" class="<?= $currentAdminPage==='invoices.php'?'text-white':'' ?> hover:opacity-80">Invoices</a>
@@ -55,6 +56,7 @@ $currentAdminPage = basename($_SERVER['SCRIPT_NAME'] ?? '');
     <a href="/admin/works.php" onclick="toggleMobileNav()" class="block py-2 px-3 rounded-xl hover:bg-white/10 transition">Our Works</a>
     <a href="/admin/dashboard.php" class="block py-1.5">Dashboard</a>
     <a href="/admin/leads.php" class="block py-1.5">Leads</a>
+    <a href="/admin/messages.php" class="block py-1.5">Messages</a>
     <a href="/admin/projects.php" class="block py-1.5">Projects</a>
     <a href="/admin/invoices.php" class="block py-1.5">Invoices</a>
     <a href="/admin/services.php" class="hover:opacity-80">Services</a>
