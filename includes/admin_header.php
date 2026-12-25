@@ -16,8 +16,8 @@ $currentAdminPage = basename($_SERVER['SCRIPT_NAME'] ?? '');
   <link rel="stylesheet" href="/assets/css/style.css?v=1797664087">
     <link rel="icon" type="image/png" href="/assets/img/favicon.png?v=1797664552">
   <link rel="shortcut icon" type="image/png" href="/assets/img/favicon.png?v=1797664552">
-  <link rel="stylesheet" href="/assets/css/premium-dark.css?v=1797667974">
-  <link rel="stylesheet" href="/assets/css/premium-light.css?v=1797668056">
+<link rel="stylesheet" href="/assets/css/aa-master-theme.css?v=47">
+<script src="/assets/js/star-rain.js?v=36" defer></script>
 </head>
 <body class="min-h-screen flex flex-col has-bottom-dock">
 

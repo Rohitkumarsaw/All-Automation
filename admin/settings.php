@@ -201,7 +201,7 @@ require_once __DIR__ . '/../includes/admin_header.php';
       </div>
       <div>
         <label class="block text-xs text-muted mb-1">Copyright Line</label>
-        <input type="text" name="footer_copyright" value="<?= e(getSetting('footer_copyright', '© ' . date('Y') . ' All Automation. All rights reserved.')) ?>" class="input-glass text-sm">
+        <input type="text" name="footer_copyright" value="<?= e(getSetting('footer_copyright', '© 2027 All Automation. All rights reserved.')) ?>" class="input-glass text-sm">
       </div>
     </div>
     <!-- Service Tier Starting Prices -->

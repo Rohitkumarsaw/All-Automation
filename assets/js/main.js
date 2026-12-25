@@ -67,3 +67,56 @@ function updateActivePill() {
 
 document.addEventListener('DOMContentLoaded', updateActivePill);
 window.addEventListener('hashchange', updateActivePill);
+/* === SCROLLSPY: Auto-highlight active header pill while scrolling (v17) === */
+(function () {
+  const navLinks = Array.from(document.querySelectorAll('.aa-pill-nav a[href*="#"]'));
+  if (!navLinks.length) return;
+
+  const sections = navLinks
+    .map(a => {
+      const hash = a.getAttribute('href').split('#')[1];
+      if (!hash) return null;
+      const el = document.getElementById(hash);
+      return el ? { link: a, el } : null;
+    })
+    .filter(Boolean);
+
+  if (!sections.length) return;
+
+  function onScrollSpy() {
+    const scrollPos = window.scrollY + 140; // header offset
+    let current = sections[0];
+
+    for (const item of sections) {
+      if (item.el.offsetTop <= scrollPos) {
+        current = item;
+      }
+    }
+
+    document.querySelectorAll('.aa-pill-nav a').forEach(a => a.classList.remove('is-active'));
+    if (current && current.link) {
+      current.link.classList.add('is-active');
+    }
+  }
+
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      window.requestAnimationFrame(() => {
+        onScrollSpy();
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive: true });
+
+  // Also update immediately on click
+  navLinks.forEach(a => {
+    a.addEventListener('click', () => {
+      document.querySelectorAll('.aa-pill-nav a').forEach(l => l.classList.remove('is-active'));
+      a.classList.add('is-active');
+    });
+  });
+
+  window.addEventListener('load', onScrollSpy);
+})();

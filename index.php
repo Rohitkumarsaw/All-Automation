@@ -30,7 +30,7 @@ require_once __DIR__ . '/includes/header.php';
 ?>
 
 <!-- HERO -->
-<section id="hero" class="relative max-w-7xl mx-auto px-4 sm:px-6 pt-12 sm:pt-20 pb-14 overflow-hidden">
+<section id="home" id="hero" class="relative max-w-7xl mx-auto px-4 sm:px-6 pt-12 sm:pt-20 pb-14 overflow-hidden">
   <!-- Subtle ambient glow -->
   <div class="pointer-events-none absolute -top-24 left-1/4 h-72 w-72 rounded-full bg-cyan-500/15 blur-3xl"></div>
   <div class="pointer-events-none absolute top-10 right-1/4 h-72 w-72 rounded-full bg-purple-500/15 blur-3xl"></div>
@@ -82,70 +82,7 @@ require_once __DIR__ . '/includes/header.php';
 
     <!-- Right: Animated Glassmorphic Product Preview Card -->
     <div class="lg:col-span-5">
-      <div class="relative liquid-glass rounded-2xl border border-white/15 bg-slate-900/60 backdrop-blur-xl p-5 sm:p-6 shadow-2xl transition duration-500 hover:-translate-y-1">
-        <!-- Top Window Bar -->
-        <div class="flex items-center justify-between pb-4 mb-4 border-b border-white/10">
-          <div class="flex items-center gap-1.5">
-            <span class="h-2.5 w-2.5 rounded-full bg-rose-400/80"></span>
-            <span class="h-2.5 w-2.5 rounded-full bg-amber-400/80"></span>
-            <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/80"></span>
-          </div>
-          <span class="text-[11px] font-mono text-slate-400">automation.live // cluster-01</span>
-          <span class="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/20">
-            <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Live
-          </span>
-        </div>
-
-        <!-- Mini Metrics Grid -->
-        <div class="grid grid-cols-2 gap-3 mb-4">
-          <div class="rounded-xl bg-white/5 border border-white/10 p-3.5">
-            <div class="text-[11px] text-slate-400">Workflows Executed</div>
-            <div class="text-xl font-bold text-white mt-1">12,480</div>
-            <div class="text-[11px] text-emerald-400 mt-0.5">+38.4% this month</div>
-          </div>
-          <div class="rounded-xl bg-white/5 border border-white/10 p-3.5">
-            <div class="text-[11px] text-slate-400">Avg. Latency</div>
-            <div class="text-xl font-bold text-white mt-1">142ms</div>
-            <div class="text-[11px] text-cyan-300 mt-0.5">Optimal throughput</div>
-          </div>
-        </div>
-
-        <!-- Animated Activity Pipeline -->
-        <div class="space-y-2.5">
-          <div class="flex items-center justify-between rounded-xl bg-white/[0.04] border border-white/10 px-3.5 py-2.5">
-            <div class="flex items-center gap-2.5">
-              <span class="h-2 w-2 rounded-full bg-cyan-400 animate-pulse"></span>
-              <span class="text-xs font-medium text-slate-200">AI Lead Qualification</span>
-            </div>
-            <span class="text-[11px] font-mono text-cyan-300">Active</span>
-          </div>
-          <div class="flex items-center justify-between rounded-xl bg-white/[0.04] border border-white/10 px-3.5 py-2.5">
-            <div class="flex items-center gap-2.5">
-              <span class="h-2 w-2 rounded-full bg-purple-400"></span>
-              <span class="text-xs font-medium text-slate-200">Checkout &amp; CRM Sync</span>
-            </div>
-            <span class="text-[11px] font-mono text-purple-300">99.98%</span>
-          </div>
-          <div class="flex items-center justify-between rounded-xl bg-white/[0.04] border border-white/10 px-3.5 py-2.5">
-            <div class="flex items-center gap-2.5">
-              <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
-              <span class="text-xs font-medium text-slate-200">WhatsApp &amp; Voice Agent</span>
-            </div>
-            <span class="text-[11px] font-mono text-emerald-300">Synced</span>
-          </div>
-        </div>
-
-        <!-- Mini Progress Bar -->
-        <div class="mt-4 pt-4 border-t border-white/10">
-          <div class="flex items-center justify-between text-[11px] text-slate-400 mb-1.5">
-            <span>System Efficiency</span>
-            <span class="text-white font-semibold">96%</span>
-          </div>
-          <div class="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
-            <div class="h-full w-[96%] rounded-full bg-gradient-to-r from-cyan-400 to-purple-500 animate-pulse"></div>
-          </div>
-        </div>
-      </div>
+<?php include __DIR__ . "/aa_cluster_card.html"; ?>
     </div>
   </div>
 
@@ -242,19 +179,352 @@ require_once __DIR__ . '/includes/header.php';
           <span>6-Month MRR Growth Curve</span>
           <span class="text-cyan-300 font-mono">Q1 – Q2 2026</span>
         </div>
-        <svg viewBox="0 0 600 180" class="w-full h-44 overflow-visible">
-          <defs>
-            <linearGradient id="mrrGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.35"/>
-              <stop offset="100%" stop-color="#a855f7" stop-opacity="0.02"/>
-            </linearGradient>
-          </defs>
-          <path d="M0,150 C90,145 140,120 220,105 C300,90 360,65 440,50 C510,36 550,25 600,15 L600,180 L0,180 Z" fill="url(#mrrGrad)"/>
-          <path d="M0,150 C90,145 140,120 220,105 C300,90 360,65 440,50 C510,36 550,25 600,15" fill="none" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="220" cy="105" r="4" fill="#22d3ee"/>
-          <circle cx="440" cy="50" r="4" fill="#c084fc"/>
-          <circle cx="600" cy="15" r="5" fill="#34d399"/>
-        </svg>
+        <!-- === PERFORMANCE ANALYTICS WIDGET (v31 - Reference Match) === -->
+<div id="aa-perf-card" class="relative w-full rounded-2xl p-5 sm:p-6 overflow-hidden transition-all duration-300">
+  <!-- Top Title Row -->
+  <div class="flex items-center gap-2.5 mb-3">
+    <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-amber-500 text-[#11141B] font-bold text-xs shadow-sm">
+      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+    </span>
+    <span class="text-sm sm:text-base font-semibold tracking-tight aa-pf-title">Performance</span>
+  </div>
+
+  <!-- Status Pills -->
+  <div class="flex flex-wrap items-center gap-2.5 mb-5">
+    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium aa-pf-pill">
+      <span class="w-2.5 h-2.5 rounded-full border-2 border-amber-400 inline-block"></span>
+      In Progress
+    </span>
+    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium aa-pf-pill">
+      <svg class="w-3.5 h-3.5 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      Due in 3 days
+    </span>
+  </div>
+
+  <!-- Big KPI -->
+  <div class="mb-4">
+    <div class="text-3xl sm:text-4xl font-bold tracking-tight aa-pf-title">67%</div>
+    <div class="text-xs sm:text-sm mt-1 aa-pf-muted">efficiency based on 8 key indicators</div>
+  </div>
+
+  <!-- Dual-Line Wave Chart with Diagonal Hatch Zone -->
+  <div class="relative w-full h-[210px] sm:h-[235px] mb-5">
+    <canvas id="aa-pf-canvas" class="w-full h-full block cursor-crosshair"></canvas>
+    <div id="aa-pf-tip" class="pointer-events-none absolute hidden px-3 py-1.5 rounded-lg text-xs shadow-xl backdrop-blur-md z-20"></div>
+  </div>
+
+  <!-- Bottom Assignees / Tasks / Performance Table -->
+  <div class="w-full pt-4 aa-pf-divider">
+    <div class="grid grid-cols-12 text-[11px] sm:text-xs font-medium aa-pf-muted pb-2.5 px-1">
+      <div class="col-span-6">Assignees</div>
+      <div class="col-span-2 text-center">Tasks</div>
+      <div class="col-span-4 text-right">Performance</div>
+    </div>
+
+    <div class="space-y-2.5 text-xs sm:text-sm">
+      <!-- Row 1 -->
+      <div class="grid grid-cols-12 items-center px-1 py-1.5 rounded-xl aa-pf-row">
+        <div class="col-span-6 flex items-center gap-2.5 min-w-0">
+          <span class="w-7 h-7 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 text-[#11141B] text-[11px] font-bold inline-flex items-center justify-center shrink-0">JA</span>
+          <span class="font-medium truncate aa-pf-title">Jasimime Aisling</span>
+        </div>
+        <div class="col-span-2 text-center font-medium aa-pf-muted">5/8</div>
+        <div class="col-span-4 flex items-center justify-end gap-2.5">
+          <span class="font-semibold text-[11px] sm:text-xs aa-pf-title w-8 text-right">31%</span>
+          <div class="w-16 sm:w-20 h-1.5 rounded-full aa-pf-track overflow-hidden">
+            <div class="h-full rounded-full bg-amber-500" style="width: 31%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2 -->
+      <div class="grid grid-cols-12 items-center px-1 py-1.5 rounded-xl aa-pf-row">
+        <div class="col-span-6 flex items-center gap-2.5 min-w-0">
+          <span class="w-7 h-7 rounded-full bg-gradient-to-br from-sky-400 to-blue-500 text-white text-[11px] font-bold inline-flex items-center justify-center shrink-0">SK</span>
+          <span class="font-medium truncate aa-pf-title">Sara Kunze</span>
+        </div>
+        <div class="col-span-2 text-center font-medium aa-pf-muted">5/8</div>
+        <div class="col-span-4 flex items-center justify-end gap-2.5">
+          <span class="font-semibold text-[11px] sm:text-xs aa-pf-title w-8 text-right">45%</span>
+          <div class="w-16 sm:w-20 h-1.5 rounded-full aa-pf-track overflow-hidden">
+            <div class="h-full rounded-full bg-amber-400" style="width: 45%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 3 -->
+      <div class="grid grid-cols-12 items-center px-1 py-1.5 rounded-xl aa-pf-row">
+        <div class="col-span-6 flex items-center gap-2.5 min-w-0">
+          <span class="w-7 h-7 rounded-full bg-gradient-to-br from-rose-400 to-red-500 text-white text-[11px] font-bold inline-flex items-center justify-center shrink-0">MS</span>
+          <span class="font-medium truncate aa-pf-title">Martha Senger</span>
+        </div>
+        <div class="col-span-2 text-center font-medium aa-pf-muted">5/8</div>
+        <div class="col-span-4 flex items-center justify-end gap-2.5">
+          <span class="font-semibold text-[11px] sm:text-xs aa-pf-title w-8 text-right">19%</span>
+          <div class="w-16 sm:w-20 h-1.5 rounded-full aa-pf-track overflow-hidden">
+            <div class="h-full rounded-full bg-rose-500" style="width: 19%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Dark Mode (Obsidian match to reference screenshot) */
+  html.dark #aa-perf-card,
+  html[data-theme="dark"] #aa-perf-card {
+    background: #14161B;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 22px 48px -24px rgba(0, 0, 0, 0.9);
+  }
+  html.dark .aa-pf-title, html[data-theme="dark"] .aa-pf-title { color: #F8FAFC; }
+  html.dark .aa-pf-muted, html[data-theme="dark"] .aa-pf-muted { color: #94A3B8; }
+  html.dark .aa-pf-pill, html[data-theme="dark"] .aa-pf-pill {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #CBD5E1;
+  }
+  html.dark .aa-pf-divider, html[data-theme="dark"] .aa-pf-divider {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  html.dark .aa-pf-track, html[data-theme="dark"] .aa-pf-track {
+    background: rgba(255, 255, 255, 0.10);
+  }
+  html.dark .aa-pf-row:hover, html[data-theme="dark"] .aa-pf-row:hover {
+    background: rgba(255, 255, 255, 0.04);
+  }
+  html.dark #aa-pf-tip, html[data-theme="dark"] #aa-pf-tip {
+    background: #0B0D11;
+    color: #F8FAFC;
+    border: 1px solid rgba(56, 189, 248, 0.45);
+  }
+
+  /* Light Mode (Warm Ivory & Charcoal) */
+  html:not(.dark):not([data-theme="dark"]) #aa-perf-card {
+    background: linear-gradient(160deg, #FFFFFF 0%, #FAF6EF 100%);
+    border: 1px solid rgba(226, 210, 185, 0.78);
+    box-shadow: 0 18px 40px -20px rgba(45, 36, 24, 0.14), inset 0 1px 0 #FFFFFF;
+  }
+  html:not(.dark):not([data-theme="dark"]) .aa-pf-title { color: #111827; }
+  html:not(.dark):not([data-theme="dark"]) .aa-pf-muted { color: #64748B; }
+  html:not(.dark):not([data-theme="dark"]) .aa-pf-pill {
+    background: #F4EFE6;
+    border: 1px solid rgba(226, 210, 185, 0.75);
+    color: #334155;
+  }
+  html:not(.dark):not([data-theme="dark"]) .aa-pf-divider {
+    border-top: 1px solid rgba(226, 210, 185, 0.65);
+  }
+  html:not(.dark):not([data-theme="dark"]) .aa-pf-track {
+    background: rgba(15, 23, 42, 0.10);
+  }
+  html:not(.dark):not([data-theme="dark"]) .aa-pf-row:hover {
+    background: rgba(232, 150, 46, 0.08);
+  }
+  html:not(.dark):not([data-theme="dark"]) #aa-pf-tip {
+    background: #11141B;
+    color: #FFFFFF;
+    border: 1px solid rgba(232, 150, 46, 0.65);
+  }
+</style>
+
+<script>
+(function () {
+  const canvas = document.getElementById("aa-pf-canvas");
+  const tip = document.getElementById("aa-pf-tip");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+
+  const labels = ["4 Jan", "18 Jan", "2 Feb", "16 Feb", "1 Mar", "15 Mar"];
+  const orangeData = [18, 22, 33, 33, 49, 46, 37, 45, 55, 44, 53, 59, 60, 48];
+  const blueData   = [34, 32, 37, 37, 37, 37, 43, 50, 48, 46, 57, 58, 60, 63];
+
+  let W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let t = 0, hoverIdx = -1;
+
+  function isDark() {
+    const h = document.documentElement;
+    return h.classList.contains("dark") || h.getAttribute("data-theme") === "dark";
+  }
+
+  function resize() {
+    const r = canvas.getBoundingClientRect();
+    W = r.width; H = r.height;
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  function traceSmooth(pts) {
+    ctx.beginPath();
+    ctx.moveTo(pts[0].x, pts[0].y);
+    for (let i = 0; i < pts.length - 1; i++) {
+      const xc = (pts[i].x + pts[i + 1].x) / 2;
+      const yc = (pts[i].y + pts[i + 1].y) / 2;
+      ctx.quadraticCurveTo(pts[i].x, pts[i].y, xc, yc);
+    }
+    ctx.lineTo(pts[pts.length - 1].x, pts[pts.length - 1].y);
+  }
+
+  function render() {
+    t += 0.02;
+    ctx.clearRect(0, 0, W, H);
+    const dark = isDark();
+
+    const padL = 42, padR = 12, padT = 14, padB = 34;
+    const cw = W - padL - padR;
+    const ch = H - padT - padB;
+    const baseY = padT + ch;
+
+    // Horizontal grid + Y labels ($0k, $25k, $50k, $75k)
+    ctx.font = "500 11px Plus Jakarta Sans, sans-serif";
+    ctx.textAlign = "right";
+    [0, 25, 50, 75].forEach((val) => {
+      const y = baseY - (val / 75) * ch;
+      ctx.strokeStyle = dark ? "rgba(255,255,255,0.06)" : "rgba(15,23,42,0.07)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(padL, y);
+      ctx.lineTo(W - padR, y);
+      ctx.stroke();
+
+      ctx.fillStyle = dark ? "#64748B" : "#94A3B8";
+      ctx.fillText("$" + val + "k", padL - 10, y + 4);
+    });
+
+    // Diagonal hatched vertical highlight zone around "16 Feb"
+    const hzX = padL + cw * 0.54;
+    const hzW = cw * 0.11;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(hzX, padT, hzW, ch);
+    ctx.clip();
+    ctx.strokeStyle = dark ? "rgba(148, 163, 184, 0.22)" : "rgba(217, 119, 6, 0.18)";
+    ctx.lineWidth = 2;
+    for (let x = hzX - ch; x < hzX + hzW + ch; x += 9) {
+      ctx.beginPath();
+      ctx.moveTo(x, baseY);
+      ctx.lineTo(x + ch, padT);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Compute points with subtle live breathing wave
+    const toPts = (arr, phase) => arr.map((v, i) => ({
+      x: padL + (cw / (arr.length - 1)) * i,
+      y: baseY - ((v + Math.sin(t + i * 0.5 + phase) * 0.8) / 75) * ch,
+      v
+    }));
+    const oPts = toPts(orangeData, 0);
+    const bPts = toPts(blueData, 1.5);
+
+    // Subtle area fade under blue line
+    const bgBlue = ctx.createLinearGradient(0, padT, 0, baseY);
+    bgBlue.addColorStop(0, "rgba(56, 189, 248, 0.16)");
+    bgBlue.addColorStop(1, "rgba(56, 189, 248, 0)");
+    traceSmooth(bPts);
+    ctx.lineTo(bPts[bPts.length - 1].x, baseY);
+    ctx.lineTo(bPts[0].x, baseY);
+    ctx.closePath();
+    ctx.fillStyle = bgBlue;
+    ctx.fill();
+
+    // Subtle area fade under orange line
+    const bgOrange = ctx.createLinearGradient(0, padT, 0, baseY);
+    bgOrange.addColorStop(0, "rgba(245, 158, 11, 0.14)");
+    bgOrange.addColorStop(1, "rgba(245, 158, 11, 0)");
+    traceSmooth(oPts);
+    ctx.lineTo(oPts[oPts.length - 1].x, baseY);
+    ctx.lineTo(oPts[0].x, baseY);
+    ctx.closePath();
+    ctx.fillStyle = bgOrange;
+    ctx.fill();
+
+    // Draw Blue Line
+    ctx.save();
+    traceSmooth(bPts);
+    ctx.strokeStyle = "#38BDF8";
+    ctx.lineWidth = 2.2;
+    ctx.stroke();
+    ctx.restore();
+
+    // Draw Orange Line
+    ctx.save();
+    traceSmooth(oPts);
+    ctx.strokeStyle = "#F59E0B";
+    ctx.lineWidth = 2.2;
+    ctx.stroke();
+    ctx.restore();
+
+    // X-axis ticks + labels
+    ctx.textAlign = "center";
+    labels.forEach((lbl, i) => {
+      const x = padL + (cw / labels.length) * (i + 0.5);
+      ctx.strokeStyle = dark ? "rgba(255,255,255,0.18)" : "rgba(15,23,42,0.18)";
+      ctx.beginPath();
+      ctx.moveTo(x, baseY + 4);
+      ctx.lineTo(x, baseY + 10);
+      ctx.stroke();
+
+      ctx.fillStyle = dark ? "#94A3B8" : "#64748B";
+      ctx.font = "500 11px Plus Jakarta Sans, sans-serif";
+      ctx.fillText(lbl, x, baseY + 24);
+    });
+
+    // Hover vertical guide & dots
+    if (hoverIdx >= 0 && bPts[hoverIdx] && oPts[hoverIdx]) {
+      const bx = bPts[hoverIdx].x;
+      ctx.strokeStyle = dark ? "rgba(255,255,255,0.22)" : "rgba(15,23,42,0.2)";
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      ctx.moveTo(bx, padT);
+      ctx.lineTo(bx, baseY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      [bPts[hoverIdx], oPts[hoverIdx]].forEach((p, idx) => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = idx === 0 ? "#38BDF8" : "#F59E0B";
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = dark ? "#14161B" : "#FFFFFF";
+        ctx.stroke();
+      });
+    }
+
+    requestAnimationFrame(render);
+  }
+
+  canvas.addEventListener("mousemove", (e) => {
+    const r = canvas.getBoundingClientRect();
+    const mx = e.clientX - r.left;
+    const padL = 42, padR = 12;
+    const cw = W - padL - padR;
+    const idx = Math.round(((mx - padL) / cw) * (orangeData.length - 1));
+    if (idx >= 0 && idx < orangeData.length) {
+      hoverIdx = idx;
+      const x = padL + (cw / (orangeData.length - 1)) * idx;
+      tip.classList.remove("hidden");
+      tip.innerHTML =
+        `<div class="text-sky-400 font-semibold">Blue: $${blueData[idx]}k</div>` +
+        `<div class="text-amber-400 font-semibold">Orange: $${orangeData[idx]}k</div>`;
+      tip.style.left = Math.min(W - 110, Math.max(44, x - 48)) + "px";
+      tip.style.top = "10px";
+    }
+  });
+
+  canvas.addEventListener("mouseleave", () => {
+    hoverIdx = -1;
+    tip.classList.add("hidden");
+  });
+
+  render();
+})();
+</script>
       </div>
     </div>
 

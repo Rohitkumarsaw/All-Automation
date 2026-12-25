@@ -1,0 +1,1939 @@
+/* ==========================================================================
+   All Automation - Unified Master Theme (Single Source of Truth)
+   Dark Mode : Obsidian Black (#060606) + Champagne Gold (#fbbf24) + Teal/Blue (#38bdf8)
+   Light Mode: Clean Frosted White + Deep Slate + Gold/Teal Accents
+   Style     : 50% Translucent macOS Liquid Glass (No Glare Blobs, No Broken Tilt)
+   ========================================================================== */
+
+:root {
+  --aa-gold: #fbbf24;
+  --aa-amber: #f59e0b;
+  --aa-blue: #38bdf8;
+  --aa-grad-accent: linear-gradient(135deg, #fbbf24 0%, #f59e0b 48%, #38bdf8 100%);
+  --aa-grad-dark-bg:
+    radial-gradient(circle at 12% 10%, rgba(251, 191, 36, 0.14), transparent 36%),
+    radial-gradient(circle at 88% 16%, rgba(56, 189, 248, 0.14), transparent 40%),
+    radial-gradient(circle at 50% 90%, rgba(20, 184, 166, 0.10), transparent 45%),
+    linear-gradient(165deg, #060608 0%, #090b10 55%, #050507 100%);
+  --aa-grad-light-bg:
+    radial-gradient(circle at 12% 10%, rgba(251, 191, 36, 0.18), transparent 38%),
+    radial-gradient(circle at 88% 15%, rgba(56, 189, 248, 0.22), transparent 40%),
+    radial-gradient(circle at 50% 90%, rgba(167, 139, 250, 0.16), transparent 45%),
+    linear-gradient(145deg, #f8fafc 0%, #eff6ff 52%, #fefce8 100%);
+}
+
+/* Remove any leftover old glare overlays */
+.aa-d-glare, .aa-tilt-glare { display: none !important; opacity: 0 !important; }
+
+/* --------------------------------------------------------------------------
+   1. PAGE BACKGROUNDS
+   -------------------------------------------------------------------------- */
+html.dark body,
+html[data-theme="dark"] body {
+  background: var(--aa-grad-dark-bg) !important;
+  background-attachment: fixed !important;
+  color: #f8fafc !important;
+}
+
+html:not(.dark):not([data-theme="dark"]) body,
+html[data-theme="light"] body {
+  background: var(--aa-grad-light-bg) !important;
+  background-attachment: fixed !important;
+  color: #0f172a !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. UNIFIED HEADER & SINGLE CLEAN PILL NAV (Fixes double-box & mismatch)
+   -------------------------------------------------------------------------- */
+header {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Outer floating header bar */
+html.dark header > div.liquid-glass,
+html[data-theme="dark"] header > div.liquid-glass {
+  background: rgba(10, 12, 18, 0.52) !important;
+  backdrop-filter: blur(28px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
+  border: 1px solid rgba(251, 191, 36, 0.20) !important;
+  box-shadow: 0 14px 36px -16px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+html:not(.dark):not([data-theme="dark"]) header > div.liquid-glass,
+html[data-theme="light"] header > div.liquid-glass {
+  background: rgba(255, 255, 255, 0.55) !important;
+  backdrop-filter: blur(28px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.82) !important;
+  box-shadow: 0 12px 30px -14px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+}
+
+/* Inner nav links (clean, no extra nested box) */
+header nav.aa-pill-nav,
+header nav {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+html.dark header nav a,
+html[data-theme="dark"] header nav a {
+  color: rgba(241, 245, 249, 0.88) !important;
+  border-radius: 9999px !important;
+  padding: 6px 12px !important;
+  transition: color 0.2s ease, background 0.2s ease !important;
+}
+html.dark header nav a:hover,
+html[data-theme="dark"] header nav a:hover {
+  color: #fbbf24 !important;
+  background: rgba(251, 191, 36, 0.10) !important;
+}
+html.dark header nav a.active,
+html.dark header nav a.text-white,
+html[data-theme="dark"] header nav a.active {
+  color: #060606 !important;
+  background: var(--aa-grad-accent) !important;
+  font-weight: 700 !important;
+}
+
+html:not(.dark):not([data-theme="dark"]) header nav a,
+html[data-theme="light"] header nav a {
+  color: #1e293b !important;
+  border-radius: 9999px !important;
+  padding: 6px 12px !important;
+  transition: color 0.2s ease, background 0.2s ease !important;
+}
+html:not(.dark):not([data-theme="dark"]) header nav a:hover {
+  color: #0f172a !important;
+  background: rgba(251, 191, 36, 0.22) !important;
+}
+html:not(.dark):not([data-theme="dark"]) header nav a.active {
+  color: #060606 !important;
+  background: var(--aa-grad-accent) !important;
+  font-weight: 700 !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. UNIFIED 50% LIQUID GLASS TILES (Cards, Sections, Tables, Modals, Sidebar)
+   -------------------------------------------------------------------------- */
+html.dark :is(.liquid-glass, .glass-card, .glass, .card, .modal-content, .dropdown-menu, table, aside, .sidebar, main .rounded-2xl, main .rounded-3xl):not(header):not(nav):not(button):not(a),
+html[data-theme="dark"] :is(.liquid-glass, .glass-card, .glass, .card, .modal-content, .dropdown-menu, table, aside, .sidebar, main .rounded-2xl, main .rounded-3xl):not(header):not(nav):not(button):not(a) {
+  background: rgba(12, 14, 20, 0.50) !important;
+  backdrop-filter: blur(24px) saturate(175%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(175%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 20px 44px -20px rgba(0, 0, 0, 0.80), inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
+}
+
+html:not(.dark):not([data-theme="dark"]) :is(.liquid-glass, .glass-card, .glass, .card, .modal-content, .dropdown-menu, table, aside, .sidebar, main .rounded-2xl, main .rounded-3xl):not(header):not(nav):not(button):not(a),
+html[data-theme="light"] :is(.liquid-glass, .glass-card, .glass, .card, .modal-content, .dropdown-menu, table, aside, .sidebar, main .rounded-2xl, main .rounded-3xl):not(header):not(nav):not(button):not(a) {
+  background: rgba(255, 255, 255, 0.52) !important;
+  backdrop-filter: blur(24px) saturate(175%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(175%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.78) !important;
+  box-shadow: 0 18px 38px -18px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+}
+
+/* Clean, subtle hover ONLY on small/medium cards */
+html.dark :is(.glass-card, .card, main .rounded-2xl):not(section):not(header):not(nav):hover {
+  border-color: rgba(251, 191, 36, 0.42) !important;
+  transform: translateY(-2px);
+}
+html:not(.dark):not([data-theme="dark"]) :is(.glass-card, .card, main .rounded-2xl):not(section):not(header):not(nav):hover {
+  border-color: rgba(56, 189, 248, 0.55) !important;
+  transform: translateY(-2px);
+}
+
+/* --------------------------------------------------------------------------
+   4. UNIFIED BUTTONS (All Primary CTAs = Gold/Yellow -> Teal/Blue, Crisp Black Text)
+   -------------------------------------------------------------------------- */
+:is(.btn-primary, button[type="submit"], a.btn-primary, header a[href*="dashboard"]) {
+  background: var(--aa-grad-accent) !important;
+  color: #060606 !important;
+  border: 1px solid rgba(251, 191, 36, 0.50) !important;
+  font-weight: 700 !important;
+  text-shadow: none !important;
+  box-shadow: 0 10px 24px -10px rgba(251, 191, 36, 0.42) !important;
+  transition: transform 0.2s ease, filter 0.2s ease !important;
+}
+:is(.btn-primary, button[type="submit"], a.btn-primary, header a[href*="dashboard"]) * {
+  color: #060606 !important;
+}
+:is(.btn-primary, button[type="submit"], a.btn-primary, header a[href*="dashboard"]):hover {
+  transform: translateY(-1.5px) !important;
+  filter: brightness(1.06) !important;
+}
+
+/* Secondary / Glass Buttons (Login, Explore Live Demos, ← Dashboard) */
+html.dark :is(a.liquid-glass, button.liquid-glass),
+html[data-theme="dark"] :is(a.liquid-glass, button.liquid-glass) {
+  background: rgba(14, 16, 24, 0.55) !important;
+  color: #f8fafc !important;
+  border: 1px solid rgba(56, 189, 248, 0.28) !important;
+}
+html.dark :is(a.liquid-glass, button.liquid-glass):hover {
+  border-color: rgba(251, 191, 36, 0.58) !important;
+  color: #fbbf24 !important;
+}
+
+html:not(.dark):not([data-theme="dark"]) :is(a.liquid-glass, button.liquid-glass) {
+  background: rgba(255, 255, 255, 0.62) !important;
+  color: #0f172a !important;
+  border: 1px solid rgba(15, 23, 42, 0.14) !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. GLOBAL TEXT CONTRAST & INPUTS
+   -------------------------------------------------------------------------- */
+html.dark :is(h1, h2, h3, h4, h5, h6, strong, b) { color: #fafafa !important; }
+html.dark :is(p, span, li, td, label, small) { color: rgba(241, 245, 249, 0.90); }
+html.dark :is(.text-muted, .text-slate-400, .text-gray-400, .text-zinc-400, .text-slate-500, .text-gray-500) {
+  color: #cbd5e1 !important;
+}
+
+html:not(.dark):not([data-theme="dark"]) :is(h1, h2, h3, h4, h5, h6, strong, b) { color: #0f172a !important; }
+html:not(.dark):not([data-theme="dark"]) :is(.text-white, .text-slate-100, .text-slate-200) { color: #0f172a !important; }
+html:not(.dark):not([data-theme="dark"]) :is(.text-muted, .text-slate-400, .text-gray-400, .text-slate-300) { color: #334155 !important; }
+
+html.dark :is(input, select, textarea) {
+  background: rgba(10, 12, 18, 0.60) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  color: #fafafa !important;
+}
+html.dark :is(input, select, textarea):focus {
+  border-color: #fbbf24 !important;
+  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.18) !important;
+  outline: none !important;
+}
+html:not(.dark):not([data-theme="dark"]) :is(input, select, textarea) {
+  background: rgba(255, 255, 255, 0.72) !important;
+  border: 1px solid rgba(15, 23, 42, 0.16) !important;
+  color: #0f172a !important;
+}
+
+/* ==========================================================================
+   BULLETPROOF BUTTON & PILL OVERRIDE (Kills all Tailwind blue/purple/indigo)
+   ========================================================================== */
+:is(
+  a.btn-primary,
+  button.btn-primary,
+  button[type="submit"],
+  a[href*="contact"].rounded-xl,
+  a[href*="contact"].rounded-full,
+  a[href*="book"].rounded-xl,
+  a[href*="book"].rounded-full,
+  header a[href*="dashboard"],
+  a[class*="from-"],
+  button[class*="from-"],
+  a[class*="bg-indigo"],
+  a[class*="bg-purple"],
+  a[class*="bg-violet"],
+  a[class*="bg-blue"],
+  button[class*="bg-indigo"],
+  button[class*="bg-purple"],
+  button[class*="bg-violet"],
+  button[class*="bg-blue"]
+) {
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 48%, #38bdf8 100%) !important;
+  background-image: linear-gradient(135deg, #fbbf24 0%, #f59e0b 48%, #38bdf8 100%) !important;
+  color: #060606 !important;
+  border: 1px solid rgba(251, 191, 36, 0.55) !important;
+  font-weight: 700 !important;
+  text-shadow: none !important;
+  box-shadow: 0 10px 24px -10px rgba(251, 191, 36, 0.45) !important;
+}
+
+:is(
+  a.btn-primary,
+  button.btn-primary,
+  button[type="submit"],
+  header a[href*="dashboard"],
+  a[class*="from-"],
+  button[class*="from-"],
+  a[class*="bg-indigo"],
+  a[class*="bg-purple"],
+  a[class*="bg-violet"],
+  a[class*="bg-blue"],
+  button[class*="bg-indigo"],
+  button[class*="bg-purple"],
+  button[class*="bg-violet"],
+  button[class*="bg-blue"]
+) * {
+  color: #060606 !important;
+}
+
+/* Remove inline aa-light-contrast-fix conflict on dark mode buttons */
+html.dark :is(a, button):hover {
+  filter: brightness(1.06);
+}
+
+/* ==========================================================================
+   HEADER PILL NAV FIX (Removes old purple glow & border from Services pill)
+   ========================================================================== */
+html.dark header nav.aa-pill-nav,
+html[data-theme="dark"] header nav.aa-pill-nav {
+  background: rgba(10, 12, 18, 0.58) !important;
+  border: 1px solid rgba(251, 191, 36, 0.24) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  border-radius: 9999px !important;
+  padding: 4px 6px !important;
+  gap: 4px !important;
+}
+
+/* Reset ALL purple/cyan pseudo-elements or glows inside pill nav */
+header nav.aa-pill-nav::before,
+header nav.aa-pill-nav::after,
+header nav.aa-pill-nav a::before,
+header nav.aa-pill-nav a::after {
+  display: none !important;
+  content: none !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+/* Default nav links inside pill */
+html.dark header nav.aa-pill-nav a,
+html[data-theme="dark"] header nav.aa-pill-nav a {
+  color: rgba(241, 245, 249, 0.86) !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  padding: 6px 14px !important;
+  border-radius: 9999px !important;
+  font-weight: 500 !important;
+}
+
+/* Hover state */
+html.dark header nav.aa-pill-nav a:hover,
+html[data-theme="dark"] header nav.aa-pill-nav a:hover {
+  color: #fbbf24 !important;
+  background: rgba(251, 191, 36, 0.10) !important;
+  border-color: rgba(251, 191, 36, 0.25) !important;
+}
+
+/* Active pill (Services / current page) - Clean Gold/Yellow -> Teal/Blue + Black text */
+html.dark header nav.aa-pill-nav a.active,
+html.dark header nav.aa-pill-nav a[aria-current="page"],
+html[data-theme="dark"] header nav.aa-pill-nav a.active {
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 48%, #38bdf8 100%) !important;
+  color: #060606 !important;
+  border: 1px solid rgba(251, 191, 36, 0.55) !important;
+  font-weight: 700 !important;
+  box-shadow: 0 4px 14px -6px rgba(251, 191, 36, 0.45) !important;
+}
+
+/* === CLEAN FINAL OVERRIDE (v8): Single Active Pill & Gold/Teal Buttons === */
+html.dark header nav.aa-pill-nav,
+html[data-theme="dark"] header nav.aa-pill-nav {
+  background: rgba(10, 12, 18, 0.65) !important;
+  border: 1px solid rgba(251, 191, 36, 0.25) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  border-radius: 9999px !important;
+  padding: 4px 6px !important;
+}
+html.dark header nav.aa-pill-nav a,
+html[data-theme="dark"] header nav.aa-pill-nav a {
+  color: rgba(241, 245, 249, 0.88) !important;
+  background: transparent !important;
+  background-image: none !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  border-radius: 9999px !important;
+  padding: 6px 14px !important;
+  font-weight: 500 !important;
+}
+html.dark header nav.aa-pill-nav a.is-active,
+html[data-theme="dark"] header nav.aa-pill-nav a.is-active,
+html:not(.dark) header nav.aa-pill-nav a.is-active,
+html.dark .aa-dock-item.is-active,
+html:not(.dark) .aa-dock-item.is-active {
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 48%, #38bdf8 100%) !important;
+  background-image: linear-gradient(135deg, #fbbf24 0%, #f59e0b 48%, #38bdf8 100%) !important;
+  color: #060606 !important;
+  border: 1px solid rgba(251, 191, 36, 0.55) !important;
+  font-weight: 700 !important;
+  box-shadow: 0 4px 14px -6px rgba(251, 191, 36, 0.45) !important;
+}
+.btn-primary, .aa-fab-btn {
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 48%, #38bdf8 100%) !important;
+  background-image: linear-gradient(135deg, #fbbf24 0%, #f59e0b 48%, #38bdf8 100%) !important;
+  color: #060606 !important;
+  border: 1px solid rgba(251, 191, 36, 0.55) !important;
+  font-weight: 700 !important;
+}
+.btn-primary *, .aa-fab-btn * {
+  color: #060606 !important;
+}
+
+/* === FINAL CLEAN OVERRIDE (v13): Zero Boxes Behind Gradient Text === */
+
+/* 1. Gradient TEXT (AI Automation, headings, spans) - Strictly transparent bg */
+.bg-clip-text,
+.text-transparent,
+span.bg-clip-text,
+div.bg-clip-text,
+h1 span, h2 span, h3 span {
+  background-color: transparent !important;
+  background-image: linear-gradient(135deg, #fbbf24 0%, #f59e0b 45%, #38bdf8 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+/* 2. Solid Cyan/Sky/Teal/Purple Buttons (Domain Orders -> etc.) */
+a[class*="bg-cyan-"],
+button[class*="bg-cyan-"],
+a[class*="bg-sky-"],
+button[class*="bg-sky-"],
+a[class*="bg-teal-"],
+button[class*="bg-teal-"],
+a[class*="bg-purple-"],
+button[class*="bg-purple-"],
+a[class*="bg-indigo-"],
+button[class*="bg-indigo-"],
+.btn-primary,
+.aa-fab-btn {
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 48%, #38bdf8 100%) !important;
+  color: #060606 !important;
+  -webkit-text-fill-color: #060606 !important;
+  border: 1px solid rgba(251, 191, 36, 0.55) !important;
+  font-weight: 700 !important;
+  box-shadow: 0 6px 18px -6px rgba(251, 191, 36, 0.45) !important;
+}
+a[class*="bg-cyan-"] *,
+button[class*="bg-cyan-"] *,
+.btn-primary *,
+.aa-fab-btn * {
+  color: #060606 !important;
+  -webkit-text-fill-color: #060606 !important;
+}
+
+/* === FINAL CLEAN OVERRIDE (v13): Zero Boxes Behind Gradient Text === */
+
+/* 1. Gradient TEXT (AI Automation, headings, spans) - Strictly transparent bg */
+.bg-clip-text,
+.text-transparent,
+span.bg-clip-text,
+div.bg-clip-text,
+h1 span, h2 span, h3 span {
+  background-color: transparent !important;
+  background-image: linear-gradient(135deg, #fbbf24 0%, #f59e0b 45%, #38bdf8 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+/* 2. Solid Cyan/Sky/Teal/Purple Buttons (Domain Orders -> etc.) */
+a[class*="bg-cyan-"],
+button[class*="bg-cyan-"],
+a[class*="bg-sky-"],
+button[class*="bg-sky-"],
+a[class*="bg-teal-"],
+button[class*="bg-teal-"],
+a[class*="bg-purple-"],
+button[class*="bg-purple-"],
+a[class*="bg-indigo-"],
+button[class*="bg-indigo-"],
+.btn-primary,
+.aa-fab-btn {
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 48%, #38bdf8 100%) !important;
+  color: #060606 !important;
+  -webkit-text-fill-color: #060606 !important;
+  border: 1px solid rgba(251, 191, 36, 0.55) !important;
+  font-weight: 700 !important;
+  box-shadow: 0 6px 18px -6px rgba(251, 191, 36, 0.45) !important;
+}
+a[class*="bg-cyan-"] *,
+button[class*="bg-cyan-"] *,
+.btn-primary *,
+.aa-fab-btn * {
+  color: #060606 !important;
+  -webkit-text-fill-color: #060606 !important;
+}
+/* === LIGHT THEME GREY BACKGROUND (v14): Whole Website === */
+html:not(.dark):not([data-theme="dark"]),
+html[data-theme="light"],
+html:not(.dark):not([data-theme="dark"]) body,
+html[data-theme="light"] body {
+  background: linear-gradient(160deg, #e2e8f0 0%, #cbd5e1 52%, #dce3ec 100%) !important;
+  background-color: #d8dee8 !important;
+  background-attachment: fixed !important;
+  color: #0f172a !important;
+}
+
+/* Keep glass cards crisp translucent white on top of the grey background */
+html:not(.dark):not([data-theme="dark"]) :is(.liquid-glass, .glass-card, .glass, .card, .modal-content, .dropdown-menu, table, aside, .sidebar, main .rounded-2xl, main .rounded-3xl):not(header):not(nav):not(button):not(a),
+html[data-theme="light"] :is(.liquid-glass, .glass-card, .glass, .card, .modal-content, .dropdown-menu, table, aside, .sidebar, main .rounded-2xl, main .rounded-3xl):not(header):not(nav):not(button):not(a) {
+  background: rgba(255, 255, 255, 0.56) !important;
+  border: 1px solid rgba(255, 255, 255, 0.80) !important;
+}
+
+/* === DARK MODE OBSIDIAN BLACK BACKGROUND (v15): Removes Dark Blue Tint === */
+html.dark,
+html[data-theme="dark"],
+html.dark body,
+html[data-theme="dark"] body {
+  background:
+    radial-gradient(circle at 12% 8%, rgba(251, 191, 36, 0.09), transparent 36%),
+    radial-gradient(circle at 88% 14%, rgba(56, 189, 248, 0.07), transparent 40%),
+    radial-gradient(circle at 50% 92%, rgba(251, 191, 36, 0.05), transparent 45%),
+    #060606 !important;
+  background-color: #060606 !important;
+  background-attachment: fixed !important;
+  color: #f8fafc !important;
+}
+
+/* Remove dark-blue tint from cards, footer, sections, tables & sidebar */
+html.dark :is(.liquid-glass, .glass-card, .glass, .card, .modal-content, .dropdown-menu, table, aside, .sidebar, footer, main .rounded-2xl, main .rounded-3xl):not(header):not(nav):not(button):not(a),
+html[data-theme="dark"] :is(.liquid-glass, .glass-card, .glass, .card, .modal-content, .dropdown-menu, table, aside, .sidebar, footer, main .rounded-2xl, main .rounded-3xl):not(header):not(nav):not(button):not(a) {
+  background: rgba(14, 14, 14, 0.56) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  backdrop-filter: blur(24px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(160%) !important;
+}
+
+/* Override any hardcoded dark-blue/slate Tailwind backgrounds */
+html.dark :is([class*="bg-slate-9"], [class*="bg-slate-8"], [class*="bg-blue-9"], [class*="bg-indigo-9"], [class*="bg-navy"]),
+html[data-theme="dark"] :is([class*="bg-slate-9"], [class*="bg-slate-8"], [class*="bg-blue-9"], [class*="bg-indigo-9"], [class*="bg-navy"]) {
+  background-color: rgba(14, 14, 14, 0.56) !important;
+}
+
+/* === SPECIFIC BADGE FIX (v16): Tier 02 • Most Popular (Zero effect on text headings) === */
+:is(span, div).rounded-full[class*="bg-gradient-"]:not([class*="bg-clip-text"]):not(.text-transparent),
+:is(span, div).rounded-full[class*="from-cyan"]:not([class*="bg-clip-text"]):not(.text-transparent),
+:is(span, div).rounded-full[class*="from-sky"]:not([class*="bg-clip-text"]):not(.text-transparent),
+:is(span, div).rounded-full[class*="to-purple"]:not([class*="bg-clip-text"]):not(.text-transparent),
+:is(span, div).rounded-full[class*="to-violet"]:not([class*="bg-clip-text"]):not(.text-transparent),
+:is(span, div).rounded-full[class*="bg-purple-"]:not([class*="bg-clip-text"]):not(.text-transparent),
+:is(span, div).rounded-full[class*="bg-cyan-"]:not([class*="bg-clip-text"]):not(.text-transparent) {
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 48%, #38bdf8 100%) !important;
+  background-image: linear-gradient(135deg, #fbbf24 0%, #f59e0b 48%, #38bdf8 100%) !important;
+  color: #060606 !important;
+  -webkit-text-fill-color: #060606 !important;
+  border: 1px solid rgba(251, 191, 36, 0.55) !important;
+  font-weight: 700 !important;
+  box-shadow: 0 4px 14px -6px rgba(251, 191, 36, 0.45) !important;
+}
+
+/* === MOBILE BOTTOM DOCK FIX (v18): Prevents overflow / clipping on phones === */
+@media (max-width: 768px) {
+  .aa-bottom-dock {
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    right: auto !important;
+    width: calc(100vw - 16px) !important;
+    max-width: 420px !important;
+    padding: 6px 6px !important;
+    gap: 2px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+  }
+
+  .aa-bottom-dock .aa-dock-item,
+  html.dark .aa-bottom-dock .aa-dock-item,
+  html:not(.dark) .aa-bottom-dock .aa-dock-item {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    padding: 6px 2px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 2px !important;
+    font-size: 10px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  .aa-bottom-dock .aa-fab-wrap,
+  .aa-bottom-dock .aa-fab-btn {
+    flex: 0 0 auto !important;
+    width: 46px !important;
+    height: 46px !important;
+    margin: 0 2px !important;
+  }
+
+  /* Add safe bottom padding so page content doesn't hide behind the dock */
+  body {
+    padding-bottom: 90px !important;
+  }
+}
+
+/* === STICKY/FIXED MOBILE BOTTOM DOCK FIX (v19) === */
+@media (max-width: 768px) {
+  .aa-bottom-dock {
+    position: fixed !important;
+    bottom: max(14px, env(safe-area-inset-bottom)) !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    right: auto !important;
+    top: auto !important;
+    z-index: 99999 !important;
+    width: calc(100vw - 16px) !important;
+    max-width: 420px !important;
+  }
+
+  /* Prevent parent transform/filter from breaking position: fixed */
+  html, body {
+    transform: none !important;
+    filter: none !important;
+    perspective: none !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+  }
+}
+
+/* === 3D STAR RAIN BACKGROUND (v20) === */
+#aa-star-rain-canvas {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  display: block !important;
+}
+
+/* Keep main UI above the star rain without breaking fixed bottom dock */
+header, main, footer, section, .container, .aa-pill-nav, .modal {
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================================================
+
+/* ==========================================================================
+   LIGHT THEME: WARM IVORY, CHAMPAGNE GOLD & CHARCOAL (v23 - Full Website)
+   Matches reference: #FAF8F4 Ivory BG, #111827 Charcoal, #E8962E Gold Glow
+   ========================================================================== */
+
+/* 1. Global Warm Ivory / Cream Studio Background */
+html:not(.dark):not([data-theme="dark"]),
+html[data-theme="light"],
+html:not(.dark):not([data-theme="dark"]) body,
+html[data-theme="light"] body {
+  background:
+    radial-gradient(circle at 12% 10%, rgba(232, 150, 46, 0.08), transparent 36%),
+    radial-gradient(circle at 88% 18%, rgba(245, 198, 130, 0.14), transparent 42%),
+    radial-gradient(circle at 50% 92%, rgba(226, 214, 195, 0.25), transparent 50%),
+    linear-gradient(180deg, #FCFBF8 0%, #F7F3EC 52%, #F2ECE2 100%) !important;
+  background-color: #F7F3EC !important;
+  background-attachment: fixed !important;
+  color: #1A1F2B !important;
+}
+
+/* 2. Floating Cream Glass Navbar & Mobile Bottom Dock */
+html:not(.dark):not([data-theme="dark"]) header,
+html[data-theme="light"] header {
+  background: linear-gradient(180deg, rgba(255, 253, 249, 0.90) 0%, rgba(249, 245, 238, 0.85) 100%) !important;
+  border: 1px solid rgba(226, 210, 185, 0.55) !important;
+  backdrop-filter: blur(20px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(140%) !important;
+  box-shadow: 0 10px 30px -14px rgba(30, 25, 18, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+}
+
+html:not(.dark):not([data-theme="dark"]) header nav.aa-pill-nav,
+html[data-theme="light"] header nav.aa-pill-nav,
+html:not(.dark):not([data-theme="dark"]) .aa-bottom-dock,
+html[data-theme="light"] .aa-bottom-dock {
+  background: rgba(255, 253, 249, 0.82) !important;
+  border: 1px solid rgba(226, 210, 185, 0.55) !important;
+  box-shadow: 0 8px 24px -10px rgba(30, 25, 18, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.98) !important;
+}
+
+/* Inactive Nav Links */
+html:not(.dark):not([data-theme="dark"]) header nav.aa-pill-nav a:not(.is-active),
+html[data-theme="light"] header nav.aa-pill-nav a:not(.is-active),
+html:not(.dark):not([data-theme="dark"]) .aa-bottom-dock .aa-dock-item:not(.is-active),
+html[data-theme="light"] .aa-bottom-dock .aa-dock-item:not(.is-active) {
+  color: #334155 !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  font-weight: 500 !important;
+}
+
+/* Active Nav Pill (Soft Cream-Gold Pill) */
+html:not(.dark):not([data-theme="dark"]) header nav.aa-pill-nav a.is-active,
+html[data-theme="light"] header nav.aa-pill-nav a.is-active,
+html:not(.dark):not([data-theme="dark"]) .aa-bottom-dock .aa-dock-item.is-active,
+html[data-theme="light"] .aa-bottom-dock .aa-dock-item.is-active {
+  background: linear-gradient(135deg, #FCECD1 0%, #F7DFB5 100%) !important;
+  background-image: linear-gradient(135deg, #FCECD1 0%, #F7DFB5 100%) !important;
+  color: #111827 !important;
+  -webkit-text-fill-color: #111827 !important;
+  border: 1px solid rgba(232, 150, 46, 0.45) !important;
+  font-weight: 600 !important;
+  box-shadow: 0 2px 10px -2px rgba(232, 150, 46, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+}
+
+/* 3. Primary Buttons (Dark Charcoal Pill + Amber Gold Glow Border) */
+html:not(.dark):not([data-theme="dark"]) :is(.btn-primary, .aa-fab-btn, button[type="submit"], a[class*="bg-cyan-"], button[class*="bg-cyan-"], a[class*="bg-sky-"], button[class*="bg-sky-"], a[class*="bg-teal-"], button[class*="bg-teal-"], a[class*="bg-purple-"], button[class*="bg-purple-"], a[class*="bg-indigo-"], button[class*="bg-indigo-"], a[class*="bg-blue-"], button[class*="bg-blue-"]),
+html[data-theme="light"] :is(.btn-primary, .aa-fab-btn, button[type="submit"], a[class*="bg-cyan-"], button[class*="bg-cyan-"], a[class*="bg-sky-"], button[class*="bg-sky-"], a[class*="bg-teal-"], button[class*="bg-teal-"], a[class*="bg-purple-"], button[class*="bg-purple-"], a[class*="bg-indigo-"], button[class*="bg-indigo-"], a[class*="bg-blue-"], button[class*="bg-blue-"]) {
+  background: linear-gradient(135deg, #1E232D 0%, #11141B 100%) !important;
+  background-image: linear-gradient(135deg, #1E232D 0%, #11141B 100%) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  border: 1px solid rgba(232, 150, 46, 0.65) !important;
+  font-weight: 600 !important;
+  box-shadow: 0 10px 24px -8px rgba(17, 20, 27, 0.38), 0 0 14px -4px rgba(232, 150, 46, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+}
+
+html:not(.dark):not([data-theme="dark"]) :is(.btn-primary, .aa-fab-btn, button[type="submit"]) *,
+html[data-theme="light"] :is(.btn-primary, .aa-fab-btn, button[type="submit"]) * {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+
+/* 4. Frosted Warm-White 3D Cards, Panels, Tables & Sidebars */
+html:not(.dark):not([data-theme="dark"]) :is(.liquid-glass, .glass-card, .glass, .card, .modal-content, .dropdown-menu, table, aside, .sidebar, main .rounded-2xl, main .rounded-3xl):not(header):not(nav):not(button):not(a),
+html[data-theme="light"] :is(.liquid-glass, .glass-card, .glass, .card, .modal-content, .dropdown-menu, table, aside, .sidebar, main .rounded-2xl, main .rounded-3xl):not(header):not(nav):not(button):not(a) {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.86) 0%, rgba(250, 246, 239, 0.74) 100%) !important;
+  border: 1px solid rgba(230, 214, 188, 0.65) !important;
+  backdrop-filter: blur(20px) saturate(135%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(135%) !important;
+  box-shadow: 0 14px 32px -14px rgba(45, 36, 24, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.98) !important;
+  color: #1A1F2B !important;
+}
+
+/* 5. Typography & Warm Orange-Gold Highlight Text ("AI Automation") */
+html:not(.dark):not([data-theme="dark"]) :is(h1, h2, h3, h4, h5, h6):not(.bg-clip-text):not(.text-transparent),
+html[data-theme="light"] :is(h1, h2, h3, h4, h5, h6):not(.bg-clip-text):not(.text-transparent) {
+  color: #111827 !important;
+}
+
+html:not(.dark):not([data-theme="dark"]) :is(p, li, td, label, small):not(.bg-clip-text),
+html[data-theme="light"] :is(p, li, td, label, small):not(.bg-clip-text) {
+  color: #475569 !important;
+}
+
+html:not(.dark):not([data-theme="dark"]) :is(.bg-clip-text, .text-transparent, h1 span, h2 span),
+html[data-theme="light"] :is(.bg-clip-text, .text-transparent, h1 span, h2 span) {
+  background-color: transparent !important;
+  background-image: linear-gradient(90deg, #E86A17 0%, #F59E0B 55%, #D97706 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+}
+
+/* 6. Inputs & Footer */
+html:not(.dark):not([data-theme="dark"]) :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]),
+html[data-theme="light"] :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]) {
+  background: #FFFFFF !important;
+  color: #111827 !important;
+  border: 1px solid rgba(214, 198, 174, 0.75) !important;
+}
+
+html:not(.dark):not([data-theme="dark"]) footer,
+html[data-theme="light"] footer {
+  background: linear-gradient(180deg, rgba(250, 246, 239, 0.78) 0%, rgba(240, 233, 221, 0.94) 100%) !important;
+  border-top: 1px solid rgba(226, 210, 185, 0.65) !important;
+  color: #334155 !important;
+}
+
+/* ==========================================================================
+   LIGHT THEME EXACT POLISH (v24): Clean Ivory BG + Charcoal Buttons + No Blobs
+   ========================================================================== */
+
+/* 1. Kill giant ugly yellow/orange blurred background blobs in Light Mode */
+html:not(.dark):not([data-theme="dark"]) :is(.blur-3xl, .blur-2xl, [class*="bg-amber-"][class*="blur"], [class*="bg-yellow-"][class*="blur"], [class*="bg-cyan-"][class*="blur"], [class*="bg-purple-"][class*="blur"]),
+html[data-theme="light"] :is(.blur-3xl, .blur-2xl, [class*="bg-amber-"][class*="blur"], [class*="bg-yellow-"][class*="blur"], [class*="bg-cyan-"][class*="blur"], [class*="bg-purple-"][class*="blur"]) {
+  opacity: 0.14 !important;
+  filter: blur(110px) !important;
+}
+
+/* 2. Crisp Clean Warm Ivory Canvas (No muddy orange wash) */
+html:not(.dark):not([data-theme="dark"]),
+html[data-theme="light"],
+html:not(.dark):not([data-theme="dark"]) body,
+html[data-theme="light"] body {
+  background: linear-gradient(180deg, #FCFBF8 0%, #F7F3EC 55%, #F3EDE3 100%) !important;
+  background-color: #F7F3EC !important;
+  background-attachment: fixed !important;
+}
+
+/* 3. Force Primary CTA Buttons ("Book a Discovery Call ->", etc.) to Dark Charcoal + Gold Border */
+html:not(.dark):not([data-theme="dark"]) :is(
+  a.btn-primary,
+  button.btn-primary,
+  a[href*="contact"].rounded-xl,
+  a[href*="contact"].rounded-full,
+  a[href*="book"].rounded-xl,
+  a[href*="book"].rounded-full,
+  button[type="submit"],
+  a[class*="from-amber"],
+  a[class*="from-yellow"],
+  button[class*="from-amber"],
+  button[class*="from-yellow"]
+):not(.aa-pill-nav a):not(.aa-dock-item),
+html[data-theme="light"] :is(
+  a.btn-primary,
+  button.btn-primary,
+  a[href*="contact"].rounded-xl,
+  a[href*="contact"].rounded-full,
+  a[href*="book"].rounded-xl,
+  a[href*="book"].rounded-full,
+  button[type="submit"],
+  a[class*="from-amber"],
+  a[class*="from-yellow"],
+  button[class*="from-amber"],
+  button[class*="from-yellow"]
+):not(.aa-pill-nav a):not(.aa-dock-item) {
+  background: linear-gradient(135deg, #1E232D 0%, #11141B 100%) !important;
+  background-image: linear-gradient(135deg, #1E232D 0%, #11141B 100%) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  border: 1.5px solid rgba(232, 150, 46, 0.72) !important;
+  border-radius: 9999px !important;
+  box-shadow:
+    0 10px 24px -8px rgba(17, 20, 27, 0.35),
+    0 0 14px -2px rgba(232, 150, 46, 0.38) !important;
+}
+
+html:not(.dark):not([data-theme="dark"]) :is(
+  a.btn-primary, button.btn-primary, a[href*="contact"].rounded-xl, a[href*="contact"].rounded-full, button[type="submit"]
+) *,
+html[data-theme="light"] :is(
+  a.btn-primary, button.btn-primary, a[href*="contact"].rounded-xl, a[href*="contact"].rounded-full, button[type="submit"]
+) * {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+
+/* 4. Secondary Hero Button ("Explore Live Demos") -> Rounded Warm White Pill */
+html:not(.dark):not([data-theme="dark"]) a[href*="demo"],
+html[data-theme="light"] a[href*="demo"] {
+  border-radius: 9999px !important;
+  background: rgba(255, 253, 249, 0.90) !important;
+  border: 1px solid rgba(214, 198, 174, 0.80) !important;
+  color: #111827 !important;
+  -webkit-text-fill-color: #111827 !important;
+  box-shadow: 0 6px 16px -8px rgba(30, 25, 18, 0.14) !important;
+}
+
+/* 5. Make Industry Badges (SaaS & B2B, E-Commerce, FinTech, Healthcare, Logistics) Rounded Pills */
+html:not(.dark):not([data-theme="dark"]) main :is(.rounded-lg, .rounded-xl)[class*="border"],
+html[data-theme="light"] main :is(.rounded-lg, .rounded-xl)[class*="border"] {
+  background: rgba(255, 253, 249, 0.88) !important;
+  border: 1px solid rgba(226, 210, 185, 0.72) !important;
+  box-shadow: 0 8px 20px -12px rgba(45, 36, 24, 0.12) !important;
+}
+
+/* 6. Disable Star Rain canvas glare in Light Mode so Ivory stays clean */
+html:not(.dark):not([data-theme="dark"]) #aa-star-rain-canvas,
+html[data-theme="light"] #aa-star-rain-canvas {
+  opacity: 0.25 !important;
+}
+
+/* === ADMIN & USER LOGO LINK FIX (v25): Remove Yellow-Teal Box Behind Logo === */
+header a[href="/"],
+header a[href="/index.php"],
+header a[href="/admin"],
+header a[href="/admin/"],
+header a[href="/admin/dashboard.php"],
+header a[href*="dashboard.php"]:has(img),
+header a:has(img),
+header .logo,
+header .brand,
+.navbar-brand {
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 4px 6px !important;
+}
+
+/* Crisp dark text on Light Mode, white text on Dark Mode */
+html:not(.dark):not([data-theme="dark"]) header a:has(img),
+html[data-theme="light"] header a:has(img) {
+  color: #111827 !important;
+  -webkit-text-fill-color: #111827 !important;
+}
+
+html.dark header a:has(img),
+html[data-theme="dark"] header a:has(img) {
+  color: #F8FAFC !important;
+  -webkit-text-fill-color: #F8FAFC !important;
+}
+
+/* Keep the small "ADMIN" badge clean */
+html:not(.dark):not([data-theme="dark"]) header a:has(img) span,
+html[data-theme="light"] header a:has(img) span {
+  background: rgba(232, 150, 46, 0.16) !important;
+  color: #92400E !important;
+  -webkit-text-fill-color: #92400E !important;
+  border: 1px solid rgba(232, 150, 46, 0.45) !important;
+  box-shadow: none !important;
+}
+
+/* === ADMIN & USER LOGO FIX (v26): Covers SVG + IMG + relative hrefs === */
+header a:has(svg),
+header a:has(img),
+header a[href="index.php"],
+header a[href="dashboard.php"],
+header a[href="/admin/index.php"],
+header a[href="/admin/dashboard.php"],
+header a[href*="admin"][href*="dashboard"],
+header a.btn-primary:has(svg),
+header a.btn-primary:has(img),
+nav a:has(svg):first-of-type {
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 4px 6px !important;
+}
+
+/* Text color inside logo link */
+html:not(.dark):not([data-theme="dark"]) header a:has(svg),
+html:not(.dark):not([data-theme="dark"]) header a:has(img),
+html[data-theme="light"] header a:has(svg),
+html[data-theme="light"] header a:has(img) {
+  color: #111827 !important;
+  -webkit-text-fill-color: #111827 !important;
+}
+
+html.dark header a:has(svg),
+html.dark header a:has(img),
+html[data-theme="dark"] header a:has(svg),
+html[data-theme="dark"] header a:has(img) {
+  color: #F8FAFC !important;
+  -webkit-text-fill-color: #F8FAFC !important;
+}
+
+/* Clean ADMIN pill badge next to logo */
+html:not(.dark):not([data-theme="dark"]) header a:has(svg) span,
+html:not(.dark):not([data-theme="dark"]) header a:has(img) span,
+html[data-theme="light"] header a:has(svg) span,
+html[data-theme="light"] header a:has(img) span {
+  background: rgba(232, 150, 46, 0.16) !important;
+  background-image: none !important;
+  color: #92400E !important;
+  -webkit-text-fill-color: #92400E !important;
+  border: 1px solid rgba(232, 150, 46, 0.45) !important;
+  box-shadow: none !important;
+}
+
+/* === LIGHT MODE TAB SWITCHER FIX (v27): SaaS / E-Commerce / FinTech / Architecture === */
+html:not(.dark):not([data-theme="dark"]) :is(
+  button[class*="bg-gradient-"],
+  button[class*="from-amber"],
+  button[class*="from-yellow"],
+  button[class*="from-cyan"],
+  button[class*="bg-cyan-"],
+  button[class*="bg-sky-"],
+  button[class*="bg-amber-"],
+  button.active,
+  button.is-active,
+  button[aria-selected="true"],
+  [role="tab"][aria-selected="true"],
+  .tab-btn.active,
+  .demo-tab.active,
+  .aa-tab.active
+):not([type="submit"]),
+html[data-theme="light"] :is(
+  button[class*="bg-gradient-"],
+  button[class*="from-amber"],
+  button[class*="from-yellow"],
+  button[class*="from-cyan"],
+  button[class*="bg-cyan-"],
+  button[class*="bg-sky-"],
+  button[class*="bg-amber-"],
+  button.active,
+  button.is-active,
+  button[aria-selected="true"],
+  [role="tab"][aria-selected="true"],
+  .tab-btn.active,
+  .demo-tab.active,
+  .aa-tab.active
+):not([type="submit"]) {
+  background: linear-gradient(135deg, #FCECD1 0%, #F7DFB5 100%) !important;
+  background-image: linear-gradient(135deg, #FCECD1 0%, #F7DFB5 100%) !important;
+  color: #111827 !important;
+  -webkit-text-fill-color: #111827 !important;
+  border: 1px solid rgba(232, 150, 46, 0.55) !important;
+  font-weight: 600 !important;
+  box-shadow: 0 2px 10px -2px rgba(232, 150, 46, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+}
+
+/* === LIGHT MODE CARD BADGES FIX (v28): SaaS / E-Commerce / FinTech pills === */
+html:not(.dark):not([data-theme="dark"]) :is(span, div).rounded-full:is(
+  [class*="bg-cyan-"],
+  [class*="bg-sky-"],
+  [class*="bg-teal-"],
+  [class*="bg-emerald-"],
+  [class*="bg-green-"],
+  [class*="bg-purple-"],
+  [class*="bg-violet-"],
+  [class*="bg-indigo-"],
+  [class*="bg-amber-"],
+  [class*="bg-yellow-"],
+  [class*="bg-blue-"],
+  [class*="bg-gradient-"],
+  [class*="from-cyan"],
+  [class*="from-amber"],
+  [class*="from-yellow"],
+  [class*="from-sky"],
+  [class*="from-emerald"]
+):not(.bg-clip-text):not(.text-transparent),
+html[data-theme="light"] :is(span, div).rounded-full:is(
+  [class*="bg-cyan-"],
+  [class*="bg-sky-"],
+  [class*="bg-teal-"],
+  [class*="bg-emerald-"],
+  [class*="bg-green-"],
+  [class*="bg-purple-"],
+  [class*="bg-violet-"],
+  [class*="bg-indigo-"],
+  [class*="bg-amber-"],
+  [class*="bg-yellow-"],
+  [class*="bg-blue-"],
+  [class*="bg-gradient-"],
+  [class*="from-cyan"],
+  [class*="from-amber"],
+  [class*="from-yellow"],
+  [class*="from-sky"],
+  [class*="from-emerald"]
+):not(.bg-clip-text):not(.text-transparent) {
+  background: linear-gradient(135deg, #FCECD1 0%, #F7E1B8 100%) !important;
+  background-image: linear-gradient(135deg, #FCECD1 0%, #F7E1B8 100%) !important;
+  color: #92400E !important;
+  -webkit-text-fill-color: #92400E !important;
+  border: 1px solid rgba(232, 150, 46, 0.45) !important;
+  box-shadow: none !important;
+  font-weight: 600 !important;
+}
+
+/* ==========================================================================
+   DARK THEME: OBSIDIAN TECH GRID, AMBER-ORANGE CTA & CYAN GLOW (v33)
+   Matches reference: #07090F BG, subtle grid, warm amber/orange pills & cyan edges
+   ========================================================================== */
+
+/* 1. Deep Obsidian Tech-Grid Background + Warm Top-Left & Cool Right Ambient Glow */
+html.dark,
+html[data-theme="dark"],
+html.dark body,
+html[data-theme="dark"] body {
+  background-color: #07090F !important;
+  background-image:
+    radial-gradient(circle at 22% 18%, rgba(245, 158, 11, 0.14), transparent 36%),
+    radial-gradient(circle at 78% 22%, rgba(56, 189, 248, 0.13), transparent 38%),
+    radial-gradient(circle at 50% 85%, rgba(15, 23, 42, 0.65), transparent 55%),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px) !important;
+  background-size: auto, auto, auto, 44px 44px, 44px 44px !important;
+  background-attachment: fixed !important;
+  color: #F8FAFC !important;
+}
+
+/* 2. Frosted Dark Header & Centered Pill Nav */
+html.dark header,
+html[data-theme="dark"] header {
+  background: linear-gradient(180deg, rgba(11, 15, 25, 0.88) 0%, rgba(9, 12, 20, 0.78) 100%) !important;
+  border: 1px solid rgba(148, 163, 184, 0.18) !important;
+  backdrop-filter: blur(22px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(150%) !important;
+  box-shadow:
+    0 12px 32px -12px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+
+html.dark header nav.aa-pill-nav,
+html[data-theme="dark"] header nav.aa-pill-nav,
+html.dark .aa-bottom-dock,
+html[data-theme="dark"] .aa-bottom-dock {
+  background: rgba(15, 23, 42, 0.62) !important;
+  border: 1px solid rgba(148, 163, 184, 0.22) !important;
+  box-shadow:
+    0 8px 24px -10px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+}
+
+/* Inactive Nav Links */
+html.dark header nav.aa-pill-nav a:not(.is-active),
+html[data-theme="dark"] header nav.aa-pill-nav a:not(.is-active),
+html.dark .aa-bottom-dock .aa-dock-item:not(.is-active),
+html[data-theme="dark"] .aa-bottom-dock .aa-dock-item:not(.is-active) {
+  color: rgba(226, 232, 240, 0.82) !important;
+  background: transparent !important;
+  border-color: transparent !important;
+}
+
+html.dark header nav.aa-pill-nav a:not(.is-active):hover,
+html[data-theme="dark"] header nav.aa-pill-nav a:not(.is-active):hover {
+  color: #FFFFFF !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Active Nav Pill (Matches reference: Clean Dark Translucent Bordered Pill) */
+html.dark header nav.aa-pill-nav a.is-active,
+html[data-theme="dark"] header nav.aa-pill-nav a.is-active,
+html.dark .aa-bottom-dock .aa-dock-item.is-active,
+html[data-theme="dark"] .aa-bottom-dock .aa-dock-item.is-active {
+  background: rgba(255, 255, 255, 0.09) !important;
+  background-image: none !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.30) !important;
+  box-shadow: 0 0 14px -4px rgba(255, 255, 255, 0.22) !important;
+  font-weight: 600 !important;
+}
+
+/* 3. Primary CTA Buttons ("Book a Discovery Call ->", Submit) -> Warm Amber-Orange Glow */
+html.dark :is(
+  a.btn-primary,
+  button.btn-primary,
+  .aa-fab-btn,
+  button[type="submit"],
+  a[href*="contact"].rounded-xl,
+  a[href*="contact"].rounded-full,
+  a[href*="book"].rounded-xl,
+  a[href*="book"].rounded-full
+):not(.aa-pill-nav a):not(.aa-dock-item),
+html[data-theme="dark"] :is(
+  a.btn-primary,
+  button.btn-primary,
+  .aa-fab-btn,
+  button[type="submit"],
+  a[href*="contact"].rounded-xl,
+  a[href*="contact"].rounded-full,
+  a[href*="book"].rounded-xl,
+  a[href*="book"].rounded-full
+):not(.aa-pill-nav a):not(.aa-dock-item) {
+  background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 45%, #EA580C 100%) !important;
+  background-image: linear-gradient(135deg, #FBBF24 0%, #F59E0B 45%, #EA580C 100%) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  border: 1px solid rgba(253, 224, 71, 0.45) !important;
+  font-weight: 600 !important;
+  box-shadow:
+    0 10px 26px -6px rgba(245, 158, 11, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+html.dark :is(a.btn-primary, button.btn-primary, .aa-fab-btn, button[type="submit"]) *,
+html[data-theme="dark"] :is(a.btn-primary, button.btn-primary, .aa-fab-btn, button[type="submit"]) * {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+
+html.dark :is(a.btn-primary, button.btn-primary, .aa-fab-btn, button[type="submit"]):hover,
+html[data-theme="dark"] :is(a.btn-primary, button.btn-primary, .aa-fab-btn, button[type="submit"]):hover {
+  transform: translateY(-2px) !important;
+  box-shadow:
+    0 14px 32px -6px rgba(245, 158, 11, 0.62),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+}
+
+/* 4. Secondary / Outline Buttons ("Explore Live Demos", "Login") */
+html.dark :is(.btn-secondary, a[href*="demo"], a[href*="login"]),
+html[data-theme="dark"] :is(.btn-secondary, a[href*="demo"], a[href*="login"]) {
+  background: rgba(15, 23, 42, 0.55) !important;
+  color: #F8FAFC !important;
+  -webkit-text-fill-color: #F8FAFC !important;
+  border: 1px solid rgba(148, 163, 184, 0.32) !important;
+  backdrop-filter: blur(12px) !important;
+}
+
+html.dark :is(.btn-secondary, a[href*="demo"], a[href*="login"]):hover,
+html[data-theme="dark"] :is(.btn-secondary, a[href*="demo"], a[href*="login"]):hover {
+  background: rgba(30, 41, 59, 0.72) !important;
+  border-color: rgba(56, 189, 248, 0.48) !important;
+}
+
+/* 5. Frosted Dark Glass Cards, Industry Pills & Panels (Top Cyan + Bottom Subtle Warm Edge) */
+html.dark :is(
+  .liquid-glass, .glass-card, .glass, .card, .modal-content, .dropdown-menu,
+  table, aside, .sidebar, main .rounded-2xl, main .rounded-3xl,
+  main :is(.rounded-lg, .rounded-xl)[class*="border"]
+):not(header):not(nav):not(button):not(a):not(#aa-cluster-card):not(#aa-perf-card),
+html[data-theme="dark"] :is(
+  .liquid-glass, .glass-card, .glass, .card, .modal-content, .dropdown-menu,
+  table, aside, .sidebar, main .rounded-2xl, main .rounded-3xl,
+  main :is(.rounded-lg, .rounded-xl)[class*="border"]
+):not(header):not(nav):not(button):not(a):not(#aa-cluster-card):not(#aa-perf-card) {
+  background: linear-gradient(155deg, rgba(17, 24, 39, 0.74) 0%, rgba(9, 13, 22, 0.68) 100%) !important;
+  border: 1px solid rgba(148, 163, 184, 0.16) !important;
+  border-top-color: rgba(56, 189, 248, 0.28) !important;
+  backdrop-filter: blur(20px) saturate(145%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(145%) !important;
+  box-shadow:
+    0 18px 40px -20px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+  color: #F8FAFC !important;
+}
+
+/* 6. Crisp Headline & Amber-Gold Highlight ("AI Automation") */
+html.dark :is(h1, h2, h3, h4, h5, h6):not(.bg-clip-text):not(.text-transparent),
+html[data-theme="dark"] :is(h1, h2, h3, h4, h5, h6):not(.bg-clip-text):not(.text-transparent) {
+  color: #FFFFFF !important;
+}
+
+html.dark :is(.bg-clip-text, .text-transparent, h1 span, h2 span),
+html[data-theme="dark"] :is(.bg-clip-text, .text-transparent, h1 span, h2 span) {
+  background-color: transparent !important;
+  background-image: linear-gradient(90deg, #FDE047 0%, #F59E0B 50%, #EA580C 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+}
+
+/* 7. Small Status Badges & Top Eyebrow Pill (Subtle Cyan Tint) */
+html.dark :is(span, div).rounded-full[class*="bg-gradient-"]:not(.bg-clip-text):not(.text-transparent),
+html[data-theme="dark"] :is(span, div).rounded-full[class*="bg-gradient-"]:not(.bg-clip-text):not(.text-transparent) {
+  background: rgba(56, 189, 248, 0.14) !important;
+  background-image: none !important;
+  color: #7DD3FC !important;
+  -webkit-text-fill-color: #7DD3FC !important;
+  border: 1px solid rgba(56, 189, 248, 0.35) !important;
+}
+
+/* 8. Dark Inputs & Footer */
+html.dark :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]),
+html[data-theme="dark"] :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]) {
+  background: rgba(11, 15, 25, 0.85) !important;
+  color: #F8FAFC !important;
+  border: 1px solid rgba(148, 163, 184, 0.22) !important;
+}
+
+html.dark footer,
+html[data-theme="dark"] footer {
+  background: rgba(7, 9, 15, 0.90) !important;
+  border-top: 1px solid rgba(148, 163, 184, 0.14) !important;
+  color: #94A3B8 !important;
+}
+
+/* 9. Subtle Star Rain in Dark Mode */
+html.dark #aa-star-rain-canvas,
+html[data-theme="dark"] #aa-star-rain-canvas {
+  opacity: 0.72 !important;
+}
+
+/* ==========================================================================
+   DARK THEME MASTER FORCE (v34): Highest Specificity Override
+   ========================================================================== */
+
+/* 1. Make sure html & body show the Obsidian Tech Grid + Ambient Glow */
+html.dark,
+html[data-theme="dark"] {
+  background-color: #07090F !important;
+}
+
+html.dark body,
+html[data-theme="dark"] body {
+  background-color: #07090F !important;
+  background-image:
+    radial-gradient(circle at 22% 18%, rgba(245, 158, 11, 0.16), transparent 38%),
+    radial-gradient(circle at 78% 22%, rgba(56, 189, 248, 0.14), transparent 40%),
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px) !important;
+  background-size: auto, auto, 44px 44px, 44px 44px !important;
+  background-attachment: fixed !important;
+  color: #F8FAFC !important;
+}
+
+/* 2. Remove opaque backgrounds on main/section wrappers so Tech Grid shows through */
+html.dark main,
+html.dark main > section,
+html[data-theme="dark"] main,
+html[data-theme="dark"] main > section {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+/* 3. Force Primary CTA Buttons to Warm Amber-Orange Glow */
+html.dark body :is(a.btn-primary, button.btn-primary, .aa-fab-btn, button[type="submit"], a[href*="contact"].rounded-full, a[href*="contact"].rounded-xl),
+html[data-theme="dark"] body :is(a.btn-primary, button.btn-primary, .aa-fab-btn, button[type="submit"], a[href*="contact"].rounded-full, a[href*="contact"].rounded-xl) {
+  background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 45%, #EA580C 100%) !important;
+  background-image: linear-gradient(135deg, #FBBF24 0%, #F59E0B 45%, #EA580C 100%) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  border: 1px solid rgba(253, 224, 71, 0.45) !important;
+  box-shadow: 0 10px 26px -6px rgba(245, 158, 11, 0.5) !important;
+}
+
+/* 4. Force Header Active Pill to Translucent Bordered Pill */
+html.dark body header nav.aa-pill-nav a.is-active,
+html[data-theme="dark"] body header nav.aa-pill-nav a.is-active {
+  background: rgba(255, 255, 255, 0.10) !important;
+  background-image: none !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.32) !important;
+  box-shadow: 0 0 14px -4px rgba(255, 255, 255, 0.25) !important;
+}
+
+/* 5. Kill giant blurred blobs in dark mode if they muddy the grid */
+html.dark body :is(.blur-3xl, .blur-2xl),
+html[data-theme="dark"] body :is(.blur-3xl, .blur-2xl) {
+  opacity: 0.22 !important;
+}
+
+/* ==========================================================================
+   DARK THEME FINAL POLISH (v35): Clean Obsidian Grid + Crisp Colors (Full Site)
+   ========================================================================== */
+
+/* 1. Cleaner Obsidian Background (Softer, non-muddy ambient glow + crisp 44px grid) */
+html.dark,
+html[data-theme="dark"] {
+  background-color: #07090F !important;
+}
+
+html.dark body,
+html[data-theme="dark"] body {
+  background-color: #07090F !important;
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(245, 158, 11, 0.08), transparent 34%),
+    radial-gradient(circle at 84% 20%, rgba(56, 189, 248, 0.09), transparent 38%),
+    radial-gradient(circle at 50% 90%, rgba(15, 23, 42, 0.55), transparent 55%),
+    linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px) !important;
+  background-size: auto, auto, auto, 44px 44px, 44px 44px !important;
+  background-attachment: fixed !important;
+  color: #F8FAFC !important;
+}
+
+/* 2. Tone down any oversized background blur blobs so text & cards stay sharp */
+html.dark body :is(.blur-3xl, .blur-2xl, [class*="bg-amber-"][class*="blur"], [class*="bg-yellow-"][class*="blur"], [class*="bg-cyan-"][class*="blur"]),
+html[data-theme="dark"] body :is(.blur-3xl, .blur-2xl, [class*="bg-amber-"][class*="blur"], [class*="bg-yellow-"][class*="blur"], [class*="bg-cyan-"][class*="blur"]) {
+  opacity: 0.12 !important;
+  filter: blur(110px) !important;
+}
+
+/* 3. Keep Star Rain subtle behind text so readability stays crisp */
+html.dark #aa-star-rain-canvas,
+html[data-theme="dark"] #aa-star-rain-canvas {
+  opacity: 0.48 !important;
+}
+
+/* 4. Top Eyebrow Pill & Small Status Badges -> Clean Cyan Tint */
+html.dark body main :is(div, span).rounded-full[class*="border"]:has(span),
+html.dark body :is(span, div).rounded-full[class*="bg-cyan-"],
+html.dark body :is(span, div).rounded-full[class*="bg-sky-"],
+html.dark body :is(span, div).rounded-full[class*="bg-teal-"],
+html[data-theme="dark"] body :is(span, div).rounded-full[class*="bg-cyan-"],
+html[data-theme="dark"] body :is(span, div).rounded-full[class*="bg-sky-"],
+html[data-theme="dark"] body :is(span, div).rounded-full[class*="bg-teal-"] {
+  background: rgba(56, 189, 248, 0.12) !important;
+  background-image: none !important;
+  color: #7DD3FC !important;
+  -webkit-text-fill-color: #7DD3FC !important;
+  border: 1px solid rgba(56, 189, 248, 0.32) !important;
+}
+
+/* 5. Industry Pills & Sub-cards -> Uniform Frosted Dark Glass + Subtle Cyan Top Edge */
+html.dark body main :is(.rounded-lg, .rounded-xl, .rounded-2xl)[class*="border"]:not(button):not(a):not(#aa-cluster-card):not(#aa-perf-card):not(input):not(select):not(textarea),
+html[data-theme="dark"] body main :is(.rounded-lg, .rounded-xl, .rounded-2xl)[class*="border"]:not(button):not(a):not(#aa-cluster-card):not(#aa-perf-card):not(input):not(select):not(textarea) {
+  background: linear-gradient(160deg, rgba(16, 22, 34, 0.78) 0%, rgba(9, 13, 21, 0.72) 100%) !important;
+  border: 1px solid rgba(148, 163, 184, 0.14) !important;
+  border-top-color: rgba(56, 189, 248, 0.30) !important;
+  box-shadow: 0 14px 32px -18px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+}
+
+/* 6. Subtle Secondary Text & Labels (Consistent Slate Contrast across User + Admin) */
+html.dark body :is(p, li, td, label, small, .text-slate-400, .text-gray-400),
+html[data-theme="dark"] body :is(p, li, td, label, small, .text-slate-400, .text-gray-400) {
+  color: rgba(203, 213, 225, 0.86) !important;
+}
+
+/* 7. Admin & User Tables, Sidebars, Dropdowns & Modals */
+html.dark body :is(table, thead, aside, .sidebar, .dropdown-menu, .modal-content),
+html[data-theme="dark"] body :is(table, thead, aside, .sidebar, .dropdown-menu, .modal-content) {
+  background: rgba(11, 15, 24, 0.88) !important;
+  border-color: rgba(148, 163, 184, 0.16) !important;
+  color: #F8FAFC !important;
+}
+
+html.dark body tr:hover td,
+html[data-theme="dark"] body tr:hover td {
+  background: rgba(56, 189, 248, 0.06) !important;
+}
+
+/* 8. Inputs, Selects & Textareas with Amber/Cyan Focus */
+html.dark body :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]),
+html[data-theme="dark"] body :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]) {
+  background: rgba(9, 13, 22, 0.90) !important;
+  color: #F8FAFC !important;
+  border: 1px solid rgba(148, 163, 184, 0.22) !important;
+}
+
+html.dark body :is(input, select, textarea):focus,
+html[data-theme="dark"] body :is(input, select, textarea):focus {
+  border-color: rgba(56, 189, 248, 0.65) !important;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16) !important;
+  outline: none !important;
+}
+
+/* 9. Clean Dark Footer */
+html.dark body footer,
+html[data-theme="dark"] body footer {
+  background: rgba(7, 9, 15, 0.94) !important;
+  border-top: 1px solid rgba(148, 163, 184, 0.14) !important;
+}
+
+/* ==========================================================================
+   DARK THEME EXACT REFERENCE POLISH (v36): Neural BG + Orange CTAs + Glow Edges
+   ========================================================================== */
+
+html.dark #aa-star-rain-canvas,
+html[data-theme="dark"] #aa-star-rain-canvas {
+  opacity: 0.92 !important;
+  z-index: 0 !important;
+}
+
+/* Primary CTA Buttons: Exact Warm Yellow -> Orange -> Deep Coral Gradient */
+html.dark body :is(
+  a.btn-primary,
+  button.btn-primary,
+  .aa-fab-btn,
+  button[type="submit"],
+  a[href*="contact"],
+  a[href*="book"],
+  a[class*="from-amber"],
+  button[class*="from-amber"],
+  a[class*="bg-amber-"],
+  button[class*="bg-amber-"],
+  a[class*="bg-orange-"],
+  button[class*="bg-orange-"]
+):not(.aa-pill-nav a):not(.aa-dock-item):not(header a:has(svg)):not(header a:has(img)),
+html[data-theme="dark"] body :is(
+  a.btn-primary,
+  button.btn-primary,
+  .aa-fab-btn,
+  button[type="submit"],
+  a[href*="contact"],
+  a[href*="book"],
+  a[class*="from-amber"],
+  button[class*="from-amber"],
+  a[class*="bg-amber-"],
+  button[class*="bg-amber-"],
+  a[class*="bg-orange-"],
+  button[class*="bg-orange-"]
+):not(.aa-pill-nav a):not(.aa-dock-item):not(header a:has(svg)):not(header a:has(img)) {
+  background: linear-gradient(95deg, #FBBF24 0%, #F59E0B 42%, #F97316 78%, #EA580C 100%) !important;
+  background-image: linear-gradient(95deg, #FBBF24 0%, #F59E0B 42%, #F97316 78%, #EA580C 100%) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  border: 1px solid rgba(254, 240, 138, 0.45) !important;
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+  box-shadow:
+    0 10px 28px -6px rgba(249, 115, 22, 0.55),
+    0 0 16px -4px rgba(251, 191, 36, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+}
+
+/* Industry Pills & Dark Cards: Top Cyan Glow Line + Subtle Warm Bottom Glow */
+html.dark body main :is(.rounded-lg, .rounded-xl, .rounded-2xl)[class*="border"]:not(button):not(a):not(#aa-cluster-card):not(#aa-perf-card):not(input):not(select):not(textarea),
+html[data-theme="dark"] body main :is(.rounded-lg, .rounded-xl, .rounded-2xl)[class*="border"]:not(button):not(a):not(#aa-cluster-card):not(#aa-perf-card):not(input):not(select):not(textarea) {
+  background: linear-gradient(180deg, rgba(17, 25, 40, 0.80) 0%, rgba(10, 14, 23, 0.78) 100%) !important;
+  border: 1px solid rgba(148, 163, 184, 0.16) !important;
+  border-top: 1px solid rgba(56, 189, 248, 0.55) !important;
+  box-shadow:
+    0 -2px 14px -8px rgba(56, 189, 248, 0.45),
+    0 14px 28px -18px rgba(245, 158, 11, 0.25),
+    inset 0 1px 0 rgba(56, 189, 248, 0.22) !important;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease !important;
+}
+
+html.dark body main :is(.rounded-lg, .rounded-xl, .rounded-2xl)[class*="border"]:not(button):not(a):not(#aa-cluster-card):not(#aa-perf-card):not(input):not(select):not(textarea):hover,
+html[data-theme="dark"] body main :is(.rounded-lg, .rounded-xl, .rounded-2xl)[class*="border"]:not(button):not(a):not(#aa-cluster-card):not(#aa-perf-card):not(input):not(select):not(textarea):hover {
+  transform: translateY(-2px) !important;
+  border-top-color: rgba(56, 189, 248, 0.85) !important;
+  box-shadow:
+    0 -2px 18px -6px rgba(56, 189, 248, 0.60),
+    0 18px 34px -16px rgba(245, 158, 11, 0.35) !important;
+}
+
+/* === DARK MODE TAB SWITCHER FIX (v37): SaaS / E-Commerce / FinTech / Architecture === */
+html.dark body :is(
+  button[class*="bg-gradient-"],
+  button[class*="from-amber"],
+  button[class*="from-yellow"],
+  button[class*="from-cyan"],
+  button[class*="bg-cyan-"],
+  button[class*="bg-sky-"],
+  button[class*="bg-amber-"],
+  button.active,
+  button.is-active,
+  button[aria-selected="true"],
+  [role="tab"][aria-selected="true"],
+  .tab-btn.active,
+  .demo-tab.active,
+  .aa-tab.active
+):not([type="submit"]),
+html[data-theme="dark"] body :is(
+  button[class*="bg-gradient-"],
+  button[class*="from-amber"],
+  button[class*="from-yellow"],
+  button[class*="from-cyan"],
+  button[class*="bg-cyan-"],
+  button[class*="bg-sky-"],
+  button[class*="bg-amber-"],
+  button.active,
+  button.is-active,
+  button[aria-selected="true"],
+  [role="tab"][aria-selected="true"],
+  .tab-btn.active,
+  .demo-tab.active,
+  .aa-tab.active
+):not([type="submit"]) {
+  background: linear-gradient(95deg, #FBBF24 0%, #F59E0B 45%, #EA580C 100%) !important;
+  background-image: linear-gradient(95deg, #FBBF24 0%, #F59E0B 45%, #EA580C 100%) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  border: 1px solid rgba(254, 240, 138, 0.45) !important;
+  border-radius: 9999px !important;
+  font-weight: 600 !important;
+  box-shadow:
+    0 6px 18px -4px rgba(249, 115, 22, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32) !important;
+}
+
+/* === DARK MODE PILL BADGES FIX (v38): Tier 01 / SaaS / E-Commerce === */
+html.dark body :is(span, div).rounded-full:is(
+  [class*="bg-cyan-"],
+  [class*="bg-sky-"],
+  [class*="bg-teal-"],
+  [class*="bg-emerald-"],
+  [class*="bg-green-"],
+  [class*="bg-purple-"],
+  [class*="bg-violet-"],
+  [class*="bg-indigo-"],
+  [class*="bg-amber-"],
+  [class*="bg-yellow-"],
+  [class*="bg-blue-"],
+  [class*="bg-gradient-"],
+  [class*="from-cyan"],
+  [class*="from-amber"],
+  [class*="from-yellow"],
+  [class*="from-sky"],
+  [class*="from-emerald"]
+):not(.bg-clip-text):not(.text-transparent),
+html[data-theme="dark"] body :is(span, div).rounded-full:is(
+  [class*="bg-cyan-"],
+  [class*="bg-sky-"],
+  [class*="bg-teal-"],
+  [class*="bg-emerald-"],
+  [class*="bg-green-"],
+  [class*="bg-purple-"],
+  [class*="bg-violet-"],
+  [class*="bg-indigo-"],
+  [class*="bg-amber-"],
+  [class*="bg-yellow-"],
+  [class*="bg-blue-"],
+  [class*="bg-gradient-"],
+  [class*="from-cyan"],
+  [class*="from-amber"],
+  [class*="from-yellow"],
+  [class*="from-sky"],
+  [class*="from-emerald"]
+):not(.bg-clip-text):not(.text-transparent) {
+  background: rgba(56, 189, 248, 0.12) !important;
+  background-image: none !important;
+  color: #7DD3FC !important;
+  -webkit-text-fill-color: #7DD3FC !important;
+  border: 1px solid rgba(56, 189, 248, 0.35) !important;
+  box-shadow: none !important;
+  font-weight: 600 !important;
+}
+
+/* === ADMIN & USER LOGO CURVED PILL FIX (v39): Remove sharp square box === */
+header a:has(svg) > span,
+header a:has(img) > span,
+header a[href*="admin"] > span,
+header a[href*="dashboard"] > span,
+header a[href*="index.php"] > span {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  border-radius: 9999px !important;
+  padding: 5px 12px 5px 14px !important;
+  line-height: 1 !important;
+  vertical-align: middle !important;
+}
+
+/* Inner ADMIN / badge pill inside the outer curved pill */
+header a:has(svg) > span > span,
+header a:has(img) > span > span,
+header a[href*="admin"] > span > span,
+header a[href*="dashboard"] > span > span,
+header a[href*="index.php"] > span > span {
+  border-radius: 9999px !important;
+  padding: 3px 9px !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em !important;
+}
+
+/* Light Mode: Clean Warm Ivory/Cream-Gold Curved Pill */
+html:not(.dark):not([data-theme="dark"]) header a:has(svg) > span,
+html:not(.dark):not([data-theme="dark"]) header a:has(img) > span,
+html[data-theme="light"] header a:has(svg) > span,
+html[data-theme="light"] header a:has(img) > span {
+  background: rgba(232, 150, 46, 0.14) !important;
+  border: 1px solid rgba(232, 150, 46, 0.42) !important;
+  color: #78350F !important;
+  -webkit-text-fill-color: #78350F !important;
+  box-shadow: 0 2px 10px -4px rgba(232, 150, 46, 0.25) !important;
+}
+
+html:not(.dark):not([data-theme="dark"]) header a:has(svg) > span > span,
+html:not(.dark):not([data-theme="dark"]) header a:has(img) > span > span,
+html[data-theme="light"] header a:has(svg) > span > span,
+html[data-theme="light"] header a:has(img) > span > span {
+  background: rgba(232, 150, 46, 0.24) !important;
+  border: 1px solid rgba(217, 119, 6, 0.45) !important;
+  color: #78350F !important;
+  -webkit-text-fill-color: #78350F !important;
+}
+
+/* Dark Mode: Clean Obsidian/Cyan-Tinted Curved Pill */
+html.dark header a:has(svg) > span,
+html.dark header a:has(img) > span,
+html[data-theme="dark"] header a:has(svg) > span,
+html[data-theme="dark"] header a:has(img) > span {
+  background: rgba(15, 23, 42, 0.72) !important;
+  border: 1px solid rgba(148, 163, 184, 0.28) !important;
+  color: #F8FAFC !important;
+  -webkit-text-fill-color: #F8FAFC !important;
+  box-shadow: 0 2px 12px -4px rgba(0, 0, 0, 0.6) !important;
+}
+
+html.dark header a:has(svg) > span > span,
+html.dark header a:has(img) > span > span,
+html[data-theme="dark"] header a:has(svg) > span > span,
+html[data-theme="dark"] header a:has(img) > span > span {
+  background: rgba(56, 189, 248, 0.14) !important;
+  border: 1px solid rgba(56, 189, 248, 0.40) !important;
+  color: #7DD3FC !important;
+  -webkit-text-fill-color: #7DD3FC !important;
+}
+
+/* === HOME SECTION SCROLL OFFSET (v40) === */
+html {
+  scroll-behavior: smooth;
+}
+#home {
+  scroll-margin-top: 90px;
+}
+
+/* === MOBILE MENU / TICKETS TILE OVERLAP & BOX FIX (v41) === */
+
+/* 1. Lift mobile drawer / popover cleanly above page buttons (stops Explore Live Demos bleed-through) */
+:is(.aa-mobile-menu, .aa-more-menu, .aa-dock-menu, .aa-drawer, [id*="mobile-menu"], [class*="mobile-menu"], [class*="dock-panel"]) {
+  z-index: 9999 !important;
+  backdrop-filter: blur(28px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(160%) !important;
+}
+
+html.dark :is(.aa-mobile-menu, .aa-more-menu, .aa-dock-menu, .aa-drawer, [id*="mobile-menu"], [class*="mobile-menu"], [class*="dock-panel"]),
+html[data-theme="dark"] :is(.aa-mobile-menu, .aa-more-menu, .aa-dock-menu, .aa-drawer, [id*="mobile-menu"], [class*="mobile-menu"], [class*="dock-panel"]) {
+  background: rgba(11, 15, 25, 0.96) !important;
+  border: 1px solid rgba(148, 163, 184, 0.22) !important;
+  box-shadow: 0 24px 56px -12px rgba(0, 0, 0, 0.95) !important;
+}
+
+html:not(.dark):not([data-theme="dark"]) :is(.aa-mobile-menu, .aa-more-menu, .aa-dock-menu, .aa-drawer, [id*="mobile-menu"], [class*="mobile-menu"], [class*="dock-panel"]) {
+  background: rgba(255, 253, 249, 0.97) !important;
+  border: 1px solid rgba(226, 210, 185, 0.85) !important;
+  box-shadow: 0 20px 44px -14px rgba(45, 36, 24, 0.20) !important;
+}
+
+/* 2. Give "Tickets" tile the exact same rounded box as "Our Works" & "Services" */
+:is(a[href*="ticket"], a[href*="tickets"], .aa-dock-item, .aa-menu-tile) {
+  border-radius: 16px !important;
+}
+
+html.dark a[href*="ticket"],
+html[data-theme="dark"] a[href*="ticket"] {
+  background: rgba(17, 24, 39, 0.88) !important;
+  border: 1px solid rgba(148, 163, 184, 0.22) !important;
+  color: #F8FAFC !important;
+}
+
+html.dark a[href*="ticket"]:hover,
+html[data-theme="dark"] a[href*="ticket"]:hover {
+  border-color: rgba(56, 189, 248, 0.55) !important;
+  background: rgba(30, 41, 59, 0.92) !important;
+}
+
+html:not(.dark):not([data-theme="dark"]) a[href*="ticket"] {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(226, 210, 185, 0.78) !important;
+  color: #111827 !important;
+}
+
+/* === MOBILE MENU / DRAWER ALL TILES 100% UNIFORM (v42) === */
+
+/* Ensure drawer sits cleanly above everything on page */
+:is(.aa-mobile-menu, .aa-more-menu, .aa-dock-menu, .aa-drawer, [id*="mobile-menu"], [class*="mobile-menu"], [class*="dock-panel"]) {
+  z-index: 9999 !important;
+}
+
+/* Force EVERY tile inside the drawer to have the exact same box, radius, padding & flex layout */
+:is(.aa-mobile-menu, .aa-more-menu, .aa-dock-menu, .aa-drawer, [id*="mobile-menu"], [class*="mobile-menu"], [class*="dock-panel"]) a,
+:is(.aa-mobile-menu, .aa-more-menu, .aa-dock-menu, .aa-drawer, [id*="mobile-menu"], [class*="mobile-menu"], [class*="dock-panel"]) button {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  min-height: 76px !important;
+  padding: 12px 10px !important;
+  border-radius: 16px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+  transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease !important;
+}
+
+/* Dark Mode: Exact same Obsidian glass box for ALL tiles */
+html.dark :is(.aa-mobile-menu, .aa-more-menu, .aa-dock-menu, .aa-drawer, [id*="mobile-menu"], [class*="mobile-menu"], [class*="dock-panel"]) :is(a, button),
+html[data-theme="dark"] :is(.aa-mobile-menu, .aa-more-menu, .aa-dock-menu, .aa-drawer, [id*="mobile-menu"], [class*="mobile-menu"], [class*="dock-panel"]) :is(a, button) {
+  background: rgba(17, 24, 39, 0.90) !important;
+  background-image: none !important;
+  border: 1px solid rgba(148, 163, 184, 0.22) !important;
+  color: #F8FAFC !important;
+  -webkit-text-fill-color: #F8FAFC !important;
+  box-shadow: none !important;
+}
+
+html.dark :is(.aa-mobile-menu, .aa-more-menu, .aa-dock-menu, .aa-drawer, [id*="mobile-menu"], [class*="mobile-menu"], [class*="dock-panel"]) :is(a, button):hover,
+html[data-theme="dark"] :is(.aa-mobile-menu, .aa-more-menu, .aa-dock-menu, .aa-drawer, [id*="mobile-menu"], [class*="mobile-menu"], [class*="dock-panel"]) :is(a, button):hover {
+  background: rgba(30, 41, 59, 0.95) !important;
+  border-color: rgba(56, 189, 248, 0.55) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Light Mode: Exact same Warm Ivory card box for ALL tiles */
+html:not(.dark):not([data-theme="dark"]) :is(.aa-mobile-menu, .aa-more-menu, .aa-dock-menu, .aa-drawer, [id*="mobile-menu"], [class*="mobile-menu"], [class*="dock-panel"]) :is(a, button) {
+  background: #FFFFFF !important;
+  background-image: none !important;
+  border: 1px solid rgba(226, 210, 185, 0.78) !important;
+  color: #111827 !important;
+  -webkit-text-fill-color: #111827 !important;
+  box-shadow: 0 4px 12px -6px rgba(45, 36, 24, 0.08) !important;
+}
+
+html:not(.dark):not([data-theme="dark"]) :is(.aa-mobile-menu, .aa-more-menu, .aa-dock-menu, .aa-drawer, [id*="mobile-menu"], [class*="mobile-menu"], [class*="dock-panel"]) :is(a, button):hover {
+  background: #FAF6EF !important;
+  border-color: rgba(232, 150, 46, 0.55) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* === FULL PILL / ROUNDED HEADER BAR & CONTROLS (v43 - User & Admin) === */
+header,
+header > div:first-child,
+header nav.aa-pill-nav,
+header a[href*="login"],
+header a[href*="logout"],
+header a[href*="dashboard"],
+header a[href*="admin"],
+header button:not([type="submit"]),
+header .aa-theme-toggle {
+  border-radius: 9999px !important;
+}
+
+/* Give floating outer header clean spacing & smooth capsule shape */
+header {
+  border-radius: 9999px !important;
+  overflow: hidden !important;
+}
+
+/* Make Theme Toggle (Moon/Sun) a perfect circle */
+header button:has(svg):not(:has(span)):not(.aa-pill-nav button) {
+  border-radius: 9999px !important;
+  aspect-ratio: 1 / 1 !important;
+}
+
+/* === ADMIN & USER ACTION BUTTONS COLOR FIX (v44): Domain Orders -> etc. === */
+html.dark body :is(
+  a[href*="domain"],
+  a[href*="order"],
+  a.btn-gradient,
+  button.btn-gradient,
+  a[class*="bg-gradient-"],
+  button[class*="bg-gradient-"],
+  a[class*="from-amber"],
+  a[class*="from-yellow"],
+  a[class*="from-cyan"]
+):not(.aa-pill-nav a):not(.aa-dock-item):not(header a:has(svg)):not(header a:has(img)),
+html[data-theme="dark"] body :is(
+  a[href*="domain"],
+  a[href*="order"],
+  a.btn-gradient,
+  button.btn-gradient,
+  a[class*="bg-gradient-"],
+  button[class*="bg-gradient-"],
+  a[class*="from-amber"],
+  a[class*="from-yellow"],
+  a[class*="from-cyan"]
+):not(.aa-pill-nav a):not(.aa-dock-item):not(header a:has(svg)):not(header a:has(img)) {
+  background: linear-gradient(95deg, #FBBF24 0%, #F59E0B 45%, #EA580C 100%) !important;
+  background-image: linear-gradient(95deg, #FBBF24 0%, #F59E0B 45%, #EA580C 100%) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  border: 1px solid rgba(254, 240, 138, 0.45) !important;
+  border-radius: 9999px !important;
+  font-weight: 600 !important;
+  box-shadow:
+    0 8px 22px -6px rgba(249, 115, 22, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32) !important;
+}
+
+html.dark body :is(a[href*="domain"], a[href*="order"], a.btn-gradient, button.btn-gradient) *,
+html[data-theme="dark"] body :is(a[href*="domain"], a[href*="order"], a.btn-gradient, button.btn-gradient) * {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+
+/* === REMOVE OUTER DOUBLE/TRANSPARENT HEADER WRAPPER (v45 - User & Admin) === */
+html.dark header,
+html[data-theme="dark"] header,
+html:not(.dark):not([data-theme="dark"]) header,
+html[data-theme="light"] header {
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Keep ONLY the single inner floating pill rounded & frosted */
+html.dark header > div:first-child,
+html[data-theme="dark"] header > div:first-child {
+  border-radius: 9999px !important;
+  background: linear-gradient(180deg, rgba(11, 15, 25, 0.88) 0%, rgba(9, 12, 20, 0.78) 100%) !important;
+  border: 1px solid rgba(148, 163, 184, 0.18) !important;
+  backdrop-filter: blur(22px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(150%) !important;
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+
+/* === LIGHT & DARK MODE: SEARCH DOMAIN / GRADIENT BUTTONS FIX (v46) === */
+
+/* Light Mode: Replace old Gold-Teal gradient with clean Warm Amber -> Orange */
+html:not(.dark):not([data-theme="dark"]) body :is(
+  a[href*="domain"],
+  a[href*="search"],
+  button.btn-primary,
+  a.btn-primary,
+  a.btn-gradient,
+  button.btn-gradient,
+  a[class*="bg-gradient-"],
+  button[class*="bg-gradient-"],
+  a[class*="from-amber"],
+  a[class*="from-yellow"],
+  a[class*="from-cyan"]
+):not(.aa-pill-nav a):not(.aa-dock-item):not(header a:has(svg)):not(header a:has(img)),
+html[data-theme="light"] body :is(
+  a[href*="domain"],
+  a[href*="search"],
+  button.btn-primary,
+  a.btn-primary,
+  a.btn-gradient,
+  button.btn-gradient,
+  a[class*="bg-gradient-"],
+  button[class*="bg-gradient-"],
+  a[class*="from-amber"],
+  a[class*="from-yellow"],
+  a[class*="from-cyan"]
+):not(.aa-pill-nav a):not(.aa-dock-item):not(header a:has(svg)):not(header a:has(img)) {
+  background: linear-gradient(95deg, #F59E0B 0%, #EA580C 100%) !important;
+  background-image: linear-gradient(95deg, #F59E0B 0%, #EA580C 100%) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  border: 1px solid rgba(217, 119, 6, 0.35) !important;
+  border-radius: 9999px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 8px 20px -6px rgba(234, 88, 12, 0.42) !important;
+}
+
+html:not(.dark):not([data-theme="dark"]) body :is(a[href*="domain"], a[href*="search"], a.btn-gradient, button.btn-gradient) *,
+html[data-theme="light"] body :is(a[href*="domain"], a[href*="search"], a.btn-gradient, button.btn-gradient) * {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+
+/* === LIGHT MODE CHAMPAGNE GOLD PILL EFFECT (v47): Matches Domains & Badge === */
+html:not(.dark):not([data-theme="dark"]) body :is(
+  a[href*="domain"],
+  a[href*="search"],
+  button.btn-primary,
+  a.btn-primary,
+  a.btn-gradient,
+  button.btn-gradient,
+  a[class*="bg-gradient-"],
+  button[class*="bg-gradient-"],
+  a[class*="from-amber"],
+  a[class*="from-yellow"],
+  a[class*="from-cyan"]
+):not(.aa-pill-nav a):not(.aa-dock-item):not(header a:has(svg)):not(header a:has(img)),
+html[data-theme="light"] body :is(
+  a[href*="domain"],
+  a[href*="search"],
+  button.btn-primary,
+  a.btn-primary,
+  a.btn-gradient,
+  button.btn-gradient,
+  a[class*="bg-gradient-"],
+  button[class*="bg-gradient-"],
+  a[class*="from-amber"],
+  a[class*="from-yellow"],
+  a[class*="from-cyan"]
+):not(.aa-pill-nav a):not(.aa-dock-item):not(header a:has(svg)):not(header a:has(img)) {
+  background: rgba(232, 150, 46, 0.18) !important;
+  background-image: linear-gradient(180deg, rgba(245, 178, 76, 0.24) 0%, rgba(232, 150, 46, 0.16) 100%) !important;
+  color: #78350F !important;
+  -webkit-text-fill-color: #78350F !important;
+  border: 1px solid rgba(217, 119, 6, 0.42) !important;
+  border-radius: 9999px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 2px 10px -4px rgba(217, 119, 6, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.65) !important;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease !important;
+}
+
+html:not(.dark):not([data-theme="dark"]) body :is(
+  a[href*="domain"],
+  a[href*="search"],
+  button.btn-primary,
+  a.btn-primary,
+  a.btn-gradient,
+  button.btn-gradient
+):hover,
+html[data-theme="light"] body :is(
+  a[href*="domain"],
+  a[href*="search"],
+  button.btn-primary,
+  a.btn-primary,
+  a.btn-gradient,
+  button.btn-gradient
+):hover {
+  background: rgba(232, 150, 46, 0.28) !important;
+  border-color: rgba(217, 119, 6, 0.62) !important;
+  transform: translateY(-1px) !important;
+}
+
+html:not(.dark):not([data-theme="dark"]) body :is(a[href*="domain"], a[href*="search"], a.btn-gradient, button.btn-gradient) *,
+html[data-theme="light"] body :is(a[href*="domain"], a[href*="search"], a.btn-gradient, button.btn-gradient) * {
+  color: #78350F !important;
+  -webkit-text-fill-color: #78350F !important;
+}

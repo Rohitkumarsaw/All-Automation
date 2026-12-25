@@ -18,8 +18,6 @@ if (!isset($PAGE_TITLE)) $PAGE_TITLE = $SITE_NAME . ' — Automation & Custom We
   <link rel="stylesheet" href="/assets/css/style.css?v=1797664087">
     <link rel="icon" type="image/png" href="/assets/img/favicon.png?v=1797664552">
   <link rel="shortcut icon" type="image/png" href="/assets/img/favicon.png?v=1797664552">
-  <link rel="stylesheet" href="/assets/css/premium-dark.css?v=1797667974">
-  <link rel="stylesheet" href="/assets/css/premium-light.css?v=1797668056">
 <style id="aa-light-contrast-fix">
   /* 1) Light mode: saare dark text classes ko crisp dark banao */
   html:not([data-theme="dark"]):not(.dark) .text-white,
@@ -89,6 +87,8 @@ if (!isset($PAGE_TITLE)) $PAGE_TITLE = $SITE_NAME . ' — Automation & Custom We
     color: #0369a1 !important;
   }
 </style>
+<link rel="stylesheet" href="/assets/css/aa-master-theme.css?v=47">
+<script src="/assets/js/star-rain.js?v=36" defer></script>
 </head>
 <body class="min-h-screen flex flex-col has-bottom-dock">
 
@@ -99,7 +99,8 @@ if (!isset($PAGE_TITLE)) $PAGE_TITLE = $SITE_NAME . ' — Automation & Custom We
     </a>
 
     <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-muted aa-pill-nav">
-      <a href="/index.php#services" class="hover:opacity-80">Services</a>
+      <a href="/index.php#home" class="aa-nav-home is-active">Home</a>
+          <a href="/index.php#services" class="hover:opacity-80">Services</a>
         <a href="/index.php#our-works">Our Works</a>
       <a href="/ai-calling.php" class="hover:opacity-80">AI Calling</a>
       <a href="/domains.php" class="hover:opacity-80">Domains</a>

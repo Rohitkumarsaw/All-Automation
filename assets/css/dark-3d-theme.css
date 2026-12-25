@@ -1,0 +1,299 @@
+/* ==========================================================================
+   All Automation - PRO 3D DARK THEME (Rebuilt Color System)
+   Palette: Deep Obsidian (#060606) + Champagne Gold (#fbbf24)
+            + Hyper Teal (#14b8a6) + Sapphire Glow (#3b82f6)
+   Applies ONLY in Dark Mode (User + Admin)
+   ========================================================================== */
+
+:root {
+  --aa-p-bg: #060606;
+  --aa-p-bg-2: #0a0b0e;
+  --aa-p-surface: rgba(14, 15, 20, 0.72);
+  --aa-p-surface-strong: rgba(18, 20, 26, 0.88);
+  --aa-p-border: rgba(251, 191, 36, 0.16);
+  --aa-p-border-hover: rgba(251, 191, 36, 0.50);
+  --aa-p-text: #fafafa;
+  --aa-p-muted: #a1a1aa;
+  --aa-p-gold: #fbbf24;
+  --aa-p-amber: #f59e0b;
+  --aa-p-teal: #14b8a6;
+  --aa-p-blue: #3b82f6;
+  --aa-p-shadow-3d:
+    0 32px 75px -28px rgba(0, 0, 0, 0.92),
+    0 0 0 1px rgba(255, 255, 255, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  --aa-p-shadow-hover: 0 24px 60px -20px rgba(0, 0, 0, 0.92), 0 0 24px -10px rgba(251, 191, 36, 0.22), inset 0 1px 0 rgba(251, 191, 36, 0.28);
+}
+
+/* Deep Obsidian Luxury Canvas */
+html.dark body,
+html[data-theme="dark"] body,
+body.dark,
+body.dark-mode {
+  background:
+    radial-gradient(circle at 12% 10%, rgba(251, 191, 36, 0.12), transparent 36%),
+    radial-gradient(circle at 88% 16%, rgba(20, 184, 166, 0.14), transparent 40%),
+    radial-gradient(circle at 50% 92%, rgba(59, 130, 246, 0.12), transparent 44%),
+    linear-gradient(165deg, var(--aa-p-bg) 0%, var(--aa-p-bg-2) 52%, #040405 100%) !important;
+  background-attachment: fixed !important;
+  color: var(--aa-p-text) !important;
+  overflow-x: hidden;
+}
+
+/* Gold-Teal Scroll Progress Bar */
+.aa-d-progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px; width: 0%;
+  z-index: 9999;
+  background: linear-gradient(90deg, #fbbf24, #f59e0b, #14b8a6, #3b82f6);
+  box-shadow: 0 0 18px rgba(251, 191, 36, 0.75), 0 0 28px rgba(20, 184, 166, 0.55);
+  pointer-events: none;
+  display: none;
+}
+html.dark .aa-d-progress,
+html[data-theme="dark"] .aa-d-progress,
+body.dark .aa-d-progress {
+  display: block;
+}
+
+/* 3D Volumetric Stage + Perspective Grid Floor */
+.aa-d-stage {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  perspective: 1100px;
+  display: none;
+}
+html.dark .aa-d-stage,
+html[data-theme="dark"] .aa-d-stage,
+body.dark .aa-d-stage {
+  display: block;
+}
+
+/* Moving 3D Architectural Grid Floor (Gold/Teal lines) */
+.aa-d-grid-floor {
+  position: absolute;
+  left: -30%;
+  right: -30%;
+  bottom: -24%;
+  height: 76vh;
+  transform: rotateX(74deg);
+  transform-origin: center bottom;
+  background-image:
+    linear-gradient(rgba(251, 191, 36, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20, 184, 166, 0.12) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 50% 85%, rgba(0, 0, 0, 0.92) 0%, transparent 72%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 85%, rgba(0, 0, 0, 0.92) 0%, transparent 72%);
+  animation: aaProGrid 16s linear infinite;
+}
+@keyframes aaProGrid {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 56px; }
+}
+
+/* Volumetric Ambient Orbs (Gold + Teal + Sapphire) */
+.aa-d-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(84px);
+  opacity: 0.42;
+  will-change: transform;
+}
+.aa-d-orb-1 {
+  width: 44vw; height: 44vw; max-width: 660px; max-height: 660px;
+  top: -15vw; left: -12vw;
+  background: radial-gradient(circle, rgba(251, 191, 36, 0.62), transparent 68%);
+}
+.aa-d-orb-2 {
+  width: 42vw; height: 42vw; max-width: 620px; max-height: 620px;
+  top: 20vh; right: -12vw;
+  background: radial-gradient(circle, rgba(20, 184, 166, 0.64), transparent 68%);
+}
+.aa-d-orb-3 {
+  width: 40vw; height: 40vw; max-width: 600px; max-height: 600px;
+  bottom: -16vw; left: 26vw;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.48), transparent 68%);
+}
+
+/* 3D Perspective Stage */
+html.dark main,
+html[data-theme="dark"] main {
+  perspective: 1400px;
+}
+
+/* Spatial Frosted Obsidian Cards */
+html.dark :is(.card, .glass-card, .glass, .rounded-2xl, .rounded-3xl),
+html[data-theme="dark"] :is(.card, .glass-card, .glass, .rounded-2xl, .rounded-3xl) {
+  position: relative;
+  overflow: hidden;
+  background: var(--aa-p-surface) !important;
+  backdrop-filter: blur(26px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(165%) !important;
+  border: 1px solid var(--aa-p-border) !important;
+  box-shadow: var(--aa-p-shadow-3d) !important;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+}
+
+/* Interactive Champagne-Teal Specular Glare Spotlight */
+.aa-d-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  background: radial-gradient(320px circle at var(--dgx, 50%) var(--dgy, 50%), rgba(251, 191, 36, 0.06), rgba(20, 184, 166, 0.03) 45%, transparent 72%);
+  z-index: 0;
+}
+html.dark .aa-d-3d-card:hover .aa-d-glare,
+html[data-theme="dark"] .aa-d-3d-card:hover .aa-d-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  background: radial-gradient(320px circle at var(--dgx, 50%) var(--dgy, 50%), rgba(251, 191, 36, 0.06), rgba(20, 184, 166, 0.03) 45%, transparent 72%);
+  z-index: 0;
+}
+html.dark .aa-d-3d-card:hover,
+html[data-theme="dark"] .aa-d-3d-card:hover {
+  border-color: var(--aa-p-border-hover) !important;
+  box-shadow: var(--aa-p-shadow-hover) !important;
+}
+
+/* Luxury Obsidian Header / Navbar */
+html.dark :is(header, nav),
+html[data-theme="dark"] :is(header, nav) {
+  background: rgba(8, 9, 12, 0.78) !important;
+  backdrop-filter: blur(24px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+  border-color: rgba(251, 191, 36, 0.14) !important;
+  box-shadow: 0 18px 44px -22px rgba(0, 0, 0, 0.95);
+}
+
+/* Gold-Accent Primary Buttons */
+html.dark :is(button[type="submit"], .btn-primary),
+html[data-theme="dark"] :is(button[type="submit"], .btn-primary) {
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 55%, #d97706 100%) !important;
+  color: #060606 !important;
+  border: none !important;
+  font-weight: 700 !important;
+  box-shadow: 0 12px 30px -10px rgba(251, 191, 36, 0.45) !important;
+}
+
+/* Inputs & Form Controls */
+html.dark :is(input, select, textarea),
+html[data-theme="dark"] :is(input, select, textarea) {
+  background: rgba(12, 13, 18, 0.85) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  color: #fafafa !important;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+html.dark :is(input, select, textarea):focus,
+html[data-theme="dark"] :is(input, select, textarea):focus {
+  border-color: var(--aa-p-gold) !important;
+  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.20) !important;
+  outline: none !important;
+}
+
+/* Typography Polish */
+html.dark :is(h1, h2, h3),
+html[data-theme="dark"] :is(h1, h2, h3) {
+  letter-spacing: -0.02em;
+}
+html.dark :is(a:hover),
+html[data-theme="dark"] :is(a:hover) {
+  color: #fbbf24;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aa-d-grid-floor, .aa-d-orb, .aa-d-3d-card, .aa-d-progress {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+html.dark .aa-d-3d-card > *:not(.aa-d-glare), html[data-theme="dark"] .aa-d-3d-card > *:not(.aa-d-glare) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Refined Clean Hover System */
+.aa-d-glare { display: none !important; opacity: 0 !important; }
+
+html.dark :is(.card, .glass-card, main .rounded-2xl):not(section):not(header):not(nav),
+html[data-theme="dark"] :is(.card, .glass-card, main .rounded-2xl):not(section):not(header):not(nav) {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.28s ease !important;
+}
+
+html.dark :is(.card, .glass-card, main .rounded-2xl):not(section):not(header):not(nav):hover,
+html[data-theme="dark"] :is(.card, .glass-card, main .rounded-2xl):not(section):not(header):not(nav):hover {
+  transform: translateY(-3px) !important;
+  border-color: rgba(251, 191, 36, 0.42) !important;
+  box-shadow:
+    0 18px 36px -18px rgba(0, 0, 0, 0.90),
+    0 0 0 1px rgba(251, 191, 36, 0.14),
+    0 8px 24px -14px rgba(20, 184, 166, 0.22) !important;
+}
+
+html.dark :is(button, .btn, a.rounded-full, a.rounded-xl),
+html[data-theme="dark"] :is(button, .btn, a.rounded-full, a.rounded-xl) {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.2s ease,
+              filter 0.2s ease !important;
+}
+
+html.dark :is(button, .btn, a.rounded-full, a.rounded-xl):hover,
+html[data-theme="dark"] :is(button, .btn, a.rounded-full, a.rounded-xl):hover {
+  transform: translateY(-1.5px) !important;
+  filter: brightness(1.06);
+}
+
+html.dark :is(button, .btn, a.rounded-full, a.rounded-xl):active,
+html[data-theme="dark"] :is(button, .btn, a.rounded-full, a.rounded-xl):active {
+  transform: translateY(0) scale(0.98) !important;
+}
+
+/* Global Whole-Website Coverage (Every Page & Component - Dark Mode) */
+html.dark :is(section, article, aside, footer, .modal-content, .dropdown-menu, table, thead, tbody, tr),
+html[data-theme="dark"] :is(section, article, aside, footer, .modal-content, .dropdown-menu, table, thead, tbody, tr) {
+  border-color: rgba(251, 191, 36, 0.14) !important;
+}
+html.dark :is(table, .table, .data-table),
+html[data-theme="dark"] :is(table, .table, .data-table) {
+  background: rgba(12, 13, 18, 0.78) !important;
+  backdrop-filter: blur(20px) !important;
+  border-radius: 16px !important;
+  overflow: hidden;
+  color: #fafafa !important;
+}
+html.dark :is(thead, th),
+html[data-theme="dark"] :is(thead, th) {
+  background: rgba(20, 22, 30, 0.95) !important;
+  color: #fbbf24 !important;
+}
+html.dark :is(tbody tr:hover),
+html[data-theme="dark"] :is(tbody tr:hover) {
+  background: rgba(251, 191, 36, 0.06) !important;
+}
+html.dark :is(aside, .sidebar),
+html[data-theme="dark"] :is(aside, .sidebar) {
+  background: rgba(8, 9, 12, 0.84) !important;
+  backdrop-filter: blur(24px) !important;
+  border-color: rgba(251, 191, 36, 0.14) !important;
+}
+html.dark :is(footer),
+html[data-theme="dark"] :is(footer) {
+  background: rgba(6, 6, 8, 0.88) !important;
+  backdrop-filter: blur(20px) !important;
+}

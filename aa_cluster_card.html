@@ -1,0 +1,229 @@
+<!-- === NEXT-LEVEL 3D AUTOMATION CLUSTER CARD (v32 - Dual Theme) === -->
+<div id="aa-cluster-card" class="relative w-full rounded-3xl p-5 sm:p-6 overflow-hidden transition-all duration-300">
+  <!-- Subtle Corner Ambient Glow -->
+  <div class="aa-cc-glow pointer-events-none"></div>
+
+  <!-- Window Top Bar -->
+  <div class="relative z-10 flex items-center justify-between pb-4 mb-4 aa-cc-divider">
+    <div class="flex items-center gap-2">
+      <span class="w-3 h-3 rounded-full bg-rose-400/90 shadow-inner"></span>
+      <span class="w-3 h-3 rounded-full bg-amber-400/90 shadow-inner"></span>
+      <span class="w-3 h-3 rounded-full bg-emerald-400/90 shadow-inner"></span>
+    </div>
+    <span class="text-[11px] sm:text-xs font-mono tracking-wide aa-cc-muted">automation.live // cluster-01</span>
+    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold aa-cc-live-pill">
+      <span class="relative flex h-2 w-2">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+      </span>
+      Live
+    </span>
+  </div>
+
+  <!-- Top KPI Grid with Mini Sparklines -->
+  <div class="relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-4">
+    <!-- KPI 1 -->
+    <div class="aa-cc-kpi-box rounded-2xl p-4 flex items-center justify-between gap-3">
+      <div>
+        <div class="text-xs font-medium aa-cc-muted">Workflows Executed</div>
+        <div class="text-2xl sm:text-3xl font-bold tracking-tight mt-1 aa-cc-title" id="aa-cc-wf">12,480</div>
+        <div class="text-[11px] font-semibold mt-1 aa-cc-pos">+38.4% this month</div>
+      </div>
+      <svg class="w-20 h-11 shrink-0 overflow-visible" viewBox="0 0 80 44" fill="none">
+        <defs>
+          <linearGradient id="aaSpk1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#10b981" stop-opacity="0.32"/>
+            <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M2 34 C14 32, 20 20, 32 22 C44 24, 52 10, 64 13 C70 14, 74 8, 78 6 L78 42 L2 42 Z" fill="url(#aaSpk1)"/>
+        <path d="M2 34 C14 32, 20 20, 32 22 C44 24, 52 10, 64 13 C70 14, 74 8, 78 6" stroke="#10b981" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <!-- KPI 2 -->
+    <div class="aa-cc-kpi-box rounded-2xl p-4 flex items-center justify-between gap-3">
+      <div>
+        <div class="text-xs font-medium aa-cc-muted">Avg. Latency</div>
+        <div class="text-2xl sm:text-3xl font-bold tracking-tight mt-1 aa-cc-title">142ms</div>
+        <div class="text-[11px] font-semibold mt-1 aa-cc-amber">Optimal throughput</div>
+      </div>
+      <svg class="w-20 h-11 shrink-0 overflow-visible" viewBox="0 0 80 44" fill="none">
+        <defs>
+          <linearGradient id="aaSpk2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.32"/>
+            <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M2 16 C12 28, 22 14, 34 20 C46 26, 56 12, 66 24 C72 30, 75 18, 78 14 L78 42 L2 42 Z" fill="url(#aaSpk2)"/>
+        <path d="M2 16 C12 28, 22 14, 34 20 C46 26, 56 12, 66 24 C72 30, 75 18, 78 14" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Live Workflow Rows -->
+  <div class="relative z-10 space-y-2.5 mb-5">
+    <!-- Row 1 -->
+    <div class="aa-cc-row rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <span class="aa-cc-ico rounded-xl w-8 h-8 inline-flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4 text-amber-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7L12 16.5 5.7 21l2.3-7-6-4.6h7.6z"/></svg>
+        </span>
+        <div class="min-w-0">
+          <div class="text-xs sm:text-sm font-semibold truncate aa-cc-title">AI Lead Qualification</div>
+          <div class="text-[10px] aa-cc-muted">Webhook • 24ms avg</div>
+        </div>
+      </div>
+      <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold aa-cc-st-active shrink-0">Active</span>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="aa-cc-row rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <span class="aa-cc-ico rounded-xl w-8 h-8 inline-flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4 text-sky-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+        </span>
+        <div class="min-w-0">
+          <div class="text-xs sm:text-sm font-semibold truncate aa-cc-title">Checkout & CRM Sync</div>
+          <div class="text-[10px] aa-cc-muted">Razorpay → HubSpot</div>
+        </div>
+      </div>
+      <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold aa-cc-st-sync shrink-0">99.98%</span>
+    </div>
+
+    <!-- Row 3 -->
+    <div class="aa-cc-row rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <span class="aa-cc-ico rounded-xl w-8 h-8 inline-flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4 text-emerald-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        </span>
+        <div class="min-w-0">
+          <div class="text-xs sm:text-sm font-semibold truncate aa-cc-title">WhatsApp & Voice Agent</div>
+          <div class="text-[10px] aa-cc-muted">24/7 Auto-Response</div>
+        </div>
+      </div>
+      <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold aa-cc-st-ok shrink-0">Synced</span>
+    </div>
+  </div>
+
+  <!-- Bottom System Efficiency Ring + Shimmer Bar -->
+  <div class="relative z-10 pt-4 aa-cc-divider flex items-center gap-4">
+    <!-- Circular Gauge -->
+    <div class="relative w-12 h-12 shrink-0 flex items-center justify-center">
+      <svg class="w-12 h-12 -rotate-90" viewBox="0 0 44 44">
+        <circle cx="22" cy="22" r="18" stroke="currentColor" stroke-width="4" fill="none" class="aa-cc-ring-bg"/>
+        <circle cx="22" cy="22" r="18" stroke="url(#aaRingGrad)" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="113" stroke-dashoffset="4.5"/>
+        <defs>
+          <linearGradient id="aaRingGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f59e0b"/>
+            <stop offset="100%" stop-color="#10b981"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <span class="absolute text-[11px] font-bold aa-cc-title">96%</span>
+    </div>
+
+    <!-- Label + Shimmer Progress -->
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center justify-between text-xs mb-1.5">
+        <span class="font-semibold aa-cc-title">System Efficiency</span>
+        <span class="font-mono text-[11px] aa-cc-pos font-semibold">Optimal</span>
+      </div>
+      <div class="w-full h-2 rounded-full aa-cc-track overflow-hidden">
+        <div class="h-full rounded-full aa-cc-bar" style="width: 96%;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* LIGHT MODE: Warm Ivory & Champagne Gold */
+  html:not(.dark):not([data-theme="dark"]) #aa-cluster-card {
+    background: linear-gradient(155deg, rgba(255, 255, 255, 0.92) 0%, rgba(250, 246, 239, 0.86) 100%);
+    border: 1px solid rgba(226, 210, 185, 0.78);
+    box-shadow: 0 24px 52px -20px rgba(45, 36, 24, 0.16), inset 0 1px 0 #FFFFFF;
+  }
+  html:not(.dark):not([data-theme="dark"]) .aa-cc-glow {
+    position: absolute; top: -60px; right: -60px; width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(232, 150, 46, 0.18), transparent 70%);
+  }
+  html:not(.dark):not([data-theme="dark"]) .aa-cc-divider { border-color: rgba(226, 210, 185, 0.6); }
+  html:not(.dark):not([data-theme="dark"]) .aa-cc-divider:first-of-type { border-bottom: 1px solid rgba(226, 210, 185, 0.6); }
+  html:not(.dark):not([data-theme="dark"]) .aa-cc-divider:last-of-type { border-top: 1px solid rgba(226, 210, 185, 0.6); }
+  html:not(.dark):not([data-theme="dark"]) .aa-cc-title { color: #111827; }
+  html:not(.dark):not([data-theme="dark"]) .aa-cc-muted { color: #64748B; }
+  html:not(.dark):not([data-theme="dark"]) .aa-cc-pos { color: #059669; }
+  html:not(.dark):not([data-theme="dark"]) .aa-cc-amber { color: #D97706; }
+  html:not(.dark):not([data-theme="dark"]) .aa-cc-live-pill {
+    background: rgba(16, 185, 129, 0.12); color: #047857; border: 1px solid rgba(16, 185, 129, 0.3);
+  }
+  html:not(.dark):not([data-theme="dark"]) .aa-cc-kpi-box,
+  html:not(.dark):not([data-theme="dark"]) .aa-cc-row {
+    background: #FFFFFF;
+    border: 1px solid rgba(226, 210, 185, 0.65);
+    box-shadow: 0 6px 18px -10px rgba(45, 36, 24, 0.08);
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  html:not(.dark):not([data-theme="dark"]) .aa-cc-row:hover {
+    transform: translateY(-2px);
+    border-color: rgba(232, 150, 46, 0.65);
+    box-shadow: 0 12px 24px -12px rgba(232, 150, 46, 0.22);
+  }
+  html:not(.dark):not([data-theme="dark"]) .aa-cc-ico {
+    background: #FAF6EF; border: 1px solid rgba(226, 210, 185, 0.6);
+  }
+  html:not(.dark):not([data-theme="dark"]) .aa-cc-st-active { background: rgba(245, 158, 11, 0.14); color: #B45309; }
+  html:not(.dark):not([data-theme="dark"]) .aa-cc-st-sync { background: rgba(14, 165, 233, 0.12); color: #0369A1; }
+  html:not(.dark):not([data-theme="dark"]) .aa-cc-st-ok { background: rgba(16, 185, 129, 0.12); color: #047857; }
+  html:not(.dark):not([data-theme="dark"]) .aa-cc-ring-bg { color: rgba(226, 210, 185, 0.55); }
+  html:not(.dark):not([data-theme="dark"]) .aa-cc-track { background: rgba(226, 210, 185, 0.45); }
+
+  /* DARK MODE: Obsidian Black + Gold/Teal */
+  html.dark #aa-cluster-card, html[data-theme="dark"] #aa-cluster-card {
+    background: linear-gradient(155deg, rgba(16, 17, 22, 0.90) 0%, rgba(10, 10, 14, 0.85) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    box-shadow: 0 24px 56px -22px rgba(0, 0, 0, 0.88), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+  html.dark .aa-cc-glow, html[data-theme="dark"] .aa-cc-glow {
+    position: absolute; top: -60px; right: -60px; width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(251, 191, 36, 0.16), transparent 70%);
+  }
+  html.dark .aa-cc-divider:first-of-type, html[data-theme="dark"] .aa-cc-divider:first-of-type { border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+  html.dark .aa-cc-divider:last-of-type, html[data-theme="dark"] .aa-cc-divider:last-of-type { border-top: 1px solid rgba(255, 255, 255, 0.08); }
+  html.dark .aa-cc-title, html[data-theme="dark"] .aa-cc-title { color: #F8FAFC; }
+  html.dark .aa-cc-muted, html[data-theme="dark"] .aa-cc-muted { color: #94A3B8; }
+  html.dark .aa-cc-pos, html[data-theme="dark"] .aa-cc-pos { color: #34D399; }
+  html.dark .aa-cc-amber, html[data-theme="dark"] .aa-cc-amber { color: #FBBF24; }
+  html.dark .aa-cc-live-pill, html[data-theme="dark"] .aa-cc-live-pill {
+    background: rgba(16, 185, 129, 0.14); color: #34D399; border: 1px solid rgba(16, 185, 129, 0.35);
+  }
+  html.dark .aa-cc-kpi-box, html.dark .aa-cc-row,
+  html[data-theme="dark"] .aa-cc-kpi-box, html[data-theme="dark"] .aa-cc-row {
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  html.dark .aa-cc-row:hover, html[data-theme="dark"] .aa-cc-row:hover {
+    transform: translateY(-2px);
+    border-color: rgba(251, 191, 36, 0.45);
+  }
+  html.dark .aa-cc-ico, html[data-theme="dark"] .aa-cc-ico {
+    background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  html.dark .aa-cc-st-active, html[data-theme="dark"] .aa-cc-st-active { background: rgba(251, 191, 36, 0.15); color: #FCD34D; }
+  html.dark .aa-cc-st-sync, html[data-theme="dark"] .aa-cc-st-sync { background: rgba(56, 189, 248, 0.15); color: #7DD3FC; }
+  html.dark .aa-cc-st-ok, html[data-theme="dark"] .aa-cc-st-ok { background: rgba(16, 185, 129, 0.15); color: #6EE7B7; }
+  html.dark .aa-cc-ring-bg, html[data-theme="dark"] .aa-cc-ring-bg { color: rgba(255, 255, 255, 0.10); }
+  html.dark .aa-cc-track, html[data-theme="dark"] .aa-cc-track { background: rgba(255, 255, 255, 0.10); }
+
+  /* Animated Gold-Emerald Shimmer Progress Bar */
+  .aa-cc-bar {
+    background: linear-gradient(90deg, #f59e0b 0%, #fbbf24 50%, #10b981 100%);
+    background-size: 200% 100%;
+    animation: aaBarShimmer 3.2s linear infinite;
+  }
+  @keyframes aaBarShimmer {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+  }
+</style>

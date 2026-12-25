@@ -58,6 +58,7 @@ $PAGE_TITLE = 'Register — ' . $SITE_NAME;
   <link rel="shortcut icon" type="image/png" href="/assets/img/favicon.png?v=1797664552">
   <link rel="stylesheet" href="/assets/css/premium-dark.css?v=1797667974">
   <link rel="stylesheet" href="/assets/css/premium-light.css?v=1797668056">
+<link rel="stylesheet" href="/assets/css/aa-master-theme.css?v=47">
 </head>
 <body class="min-h-screen flex flex-col items-center justify-center p-4">
 <?php
@@ -152,5 +153,7 @@ $PAGE_TITLE = 'Register — ' . $SITE_NAME;
   });
 })();
 </script>
+<script type="module" src="/assets/js/light-aurora.js?v=6"></script>
+<script type="module" src="/assets/js/dark-3d-engine.js?v=6"></script>
 </body>
 </html>

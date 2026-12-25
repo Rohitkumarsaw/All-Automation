@@ -129,6 +129,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     .text-muted-custom { color: var(--text-muted); }
     .link-custom { color: var(--link); }
   </style>
+<link rel="stylesheet" href="/assets/css/aa-master-theme.css?v=47">
 </head>
 <body class="min-h-screen flex items-center justify-center p-4">
   <div class="relative w-full max-w-md auth-card rounded-3xl p-8 space-y-6">
@@ -196,5 +197,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     updateThemeIcon();
   </script>
+<script type="module" src="/assets/js/light-aurora.js?v=6"></script>
+<script type="module" src="/assets/js/dark-3d-engine.js?v=6"></script>
 </body>
 </html>

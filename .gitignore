@@ -11,3 +11,4 @@ uploads/leads.log
 logs/
 *.bak
 *.bak_rc
+node_modules/

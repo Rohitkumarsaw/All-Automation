@@ -358,6 +358,7 @@ if ($from === 'admin' || strpos($ref, '/admin/') !== false) {
       .summary-box { width: 100%; }
     }
   </style>
+<link rel="stylesheet" href="/assets/css/aa-master-theme.css?v=47">
 </head>
 <body>
 
@@ -457,5 +458,7 @@ if ($from === 'admin' || strpos($ref, '/admin/') !== false) {
   </script>
   <?php endif; ?>
 
+<script type="module" src="/assets/js/light-aurora.js?v=6"></script>
+<script type="module" src="/assets/js/dark-3d-engine.js?v=6"></script>
 </body>
 </html>

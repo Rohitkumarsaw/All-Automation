@@ -1,0 +1,296 @@
+/* ==========================================================================
+   All Automation - macOS Liquid Glass (50% Transparent) - Whole Website
+   Applies to BOTH Light & Dark Mode (User + Admin)
+   ========================================================================== */
+
+:root {
+  /* Light Mode Liquid Glass Tokens (50% Transparent) */
+  --lg-l-surface: rgba(255, 255, 255, 0.50);
+  --lg-l-surface-hover: rgba(255, 255, 255, 0.62);
+  --lg-l-surface-soft: rgba(255, 255, 255, 0.38);
+  --lg-l-border: rgba(255, 255, 255, 0.72);
+  --lg-l-border-outer: rgba(124, 58, 237, 0.16);
+  --lg-l-shadow:
+    0 20px 44px -18px rgba(31, 38, 135, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.88),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.25);
+
+  /* Dark Mode Liquid Glass Tokens (50% Transparent) */
+  --lg-d-surface: rgba(12, 14, 22, 0.50);
+  --lg-d-surface-hover: rgba(18, 22, 34, 0.62);
+  --lg-d-surface-soft: rgba(10, 12, 18, 0.40);
+  --lg-d-border: rgba(255, 255, 255, 0.18);
+  --lg-d-border-hover: rgba(251, 191, 36, 0.44);
+  --lg-d-shadow:
+    0 24px 52px -20px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Remove any leftover old glare overlays */
+.aa-d-glare, .aa-tilt-glare { display: none !important; opacity: 0 !important; }
+
+/* --------------------------------------------------------------------------
+   LIGHT MODE - 50% Transparent macOS Liquid Glass Tiles
+   -------------------------------------------------------------------------- */
+html:not(.dark):not([data-theme="dark"]) :is(
+  section, article, aside, .sidebar, footer,
+  .card, .glass-card, .glass, .modal-content, .dropdown-menu,
+  .rounded-xl, .rounded-2xl, .rounded-3xl,
+  table, .table, .data-table
+) {
+  background: var(--lg-l-surface) !important;
+  backdrop-filter: blur(28px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
+  border: 1px solid var(--lg-l-border) !important;
+  box-shadow: var(--lg-l-shadow) !important;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              background 0.28s ease,
+              box-shadow 0.28s ease,
+              border-color 0.28s ease !important;
+}
+
+html:not(.dark):not([data-theme="dark"]) :is(header, nav) {
+  background: rgba(255, 255, 255, 0.50) !important;
+  backdrop-filter: blur(32px) saturate(200%) !important;
+  -webkit-backdrop-filter: blur(32px) saturate(200%) !important;
+  border-color: rgba(255, 255, 255, 0.78) !important;
+  box-shadow: 0 12px 32px -16px rgba(31, 38, 135, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+}
+
+html:not(.dark):not([data-theme="dark"]) :is(.card, .glass-card, .rounded-2xl):not(section):not(header):not(nav):hover {
+  background: var(--lg-l-surface-hover) !important;
+  transform: translateY(-2.5px) !important;
+  border-color: rgba(255, 255, 255, 0.95) !important;
+  box-shadow:
+    0 26px 56px -18px rgba(79, 70, 229, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+}
+
+html:not(.dark):not([data-theme="dark"]) :is(input, select, textarea) {
+  background: rgba(255, 255, 255, 0.52) !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.78) !important;
+  color: #0f172a !important;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.06) !important;
+}
+
+html:not(.dark):not([data-theme="dark"]) :is(thead, th) {
+  background: rgba(255, 255, 255, 0.55) !important;
+  color: #0f172a !important;
+}
+html:not(.dark):not([data-theme="dark"]) tbody tr:hover {
+  background: rgba(255, 255, 255, 0.42) !important;
+}
+
+/* --------------------------------------------------------------------------
+   DARK MODE - 50% Transparent macOS Liquid Glass Tiles
+   -------------------------------------------------------------------------- */
+html.dark :is(
+  section, article, aside, .sidebar, footer,
+  .card, .glass-card, .glass, .modal-content, .dropdown-menu,
+  .rounded-xl, .rounded-2xl, .rounded-3xl,
+  table, .table, .data-table
+),
+html[data-theme="dark"] :is(
+  section, article, aside, .sidebar, footer,
+  .card, .glass-card, .glass, .modal-content, .dropdown-menu,
+  .rounded-xl, .rounded-2xl, .rounded-3xl,
+  table, .table, .data-table
+) {
+  background: var(--lg-d-surface) !important;
+  backdrop-filter: blur(28px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
+  border: 1px solid var(--lg-d-border) !important;
+  box-shadow: var(--lg-d-shadow) !important;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              background 0.28s ease,
+              box-shadow 0.28s ease,
+              border-color 0.28s ease !important;
+}
+
+html.dark :is(header, nav),
+html[data-theme="dark"] :is(header, nav) {
+  background: rgba(10, 12, 20, 0.50) !important;
+  backdrop-filter: blur(32px) saturate(200%) !important;
+  -webkit-backdrop-filter: blur(32px) saturate(200%) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  box-shadow: 0 16px 38px -18px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.20) !important;
+}
+
+html.dark :is(.card, .glass-card, .rounded-2xl):not(section):not(header):not(nav):hover,
+html[data-theme="dark"] :is(.card, .glass-card, .rounded-2xl):not(section):not(header):not(nav):hover {
+  background: var(--lg-d-surface-hover) !important;
+  transform: translateY(-2.5px) !important;
+  border-color: var(--lg-d-border-hover) !important;
+  box-shadow:
+    0 28px 60px -20px rgba(0, 0, 0, 0.88),
+    0 0 24px -12px rgba(251, 191, 36, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34) !important;
+}
+
+html.dark :is(input, select, textarea),
+html[data-theme="dark"] :is(input, select, textarea) {
+  background: rgba(12, 14, 22, 0.50) !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  color: #fafafa !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35) !important;
+}
+
+html.dark :is(thead, th),
+html[data-theme="dark"] :is(thead, th) {
+  background: rgba(18, 20, 30, 0.55) !important;
+  color: #fbbf24 !important;
+}
+html.dark tbody tr:hover,
+html[data-theme="dark"] tbody tr:hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+
+/* Keep buttons crisp & glassy */
+button, .btn, a.rounded-full, a.rounded-xl {
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease !important;
+}
+button:hover, .btn:hover {
+  transform: translateY(-1.5px) !important;
+}
+button:active, .btn:active {
+  transform: translateY(0) scale(0.98) !important;
+}
+
+/* Keep page background slightly translucent so aurora/orbs shine through */
+html:not(.dark):not([data-theme="dark"]) body {
+  background-color: rgba(245, 243, 255, 0.50) !important;
+}
+html.dark body,
+html[data-theme="dark"] body {
+  background-color: rgba(6, 6, 8, 0.50) !important;
+}
+
+/* ==========================================================================
+   HEADER, BUTTON & TEXT CONTRAST FIX (Whole Website - Light & Dark)
+   ========================================================================== */
+
+/* 1. Clean Single Header (no double box / nested border clutter) */
+html.dark header, html[data-theme="dark"] header {
+  background: rgba(8, 10, 18, 0.72) !important;
+  backdrop-filter: blur(28px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 8px 28px -12px rgba(0, 0, 0, 0.65) !important;
+}
+html:not(.dark):not([data-theme="dark"]) header {
+  background: rgba(255, 255, 255, 0.72) !important;
+  backdrop-filter: blur(28px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.10) !important;
+  box-shadow: 0 8px 28px -12px rgba(15, 23, 42, 0.10) !important;
+}
+
+/* Center Pill Nav inside Header */
+html.dark header nav, html[data-theme="dark"] header nav {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: none !important;
+}
+html:not(.dark):not([data-theme="dark"]) header nav {
+  background: rgba(255, 255, 255, 0.60) !important;
+  border: 1px solid rgba(15, 23, 42, 0.10) !important;
+  box-shadow: none !important;
+}
+
+/* Header Nav Links - High Contrast */
+html.dark header nav a, html[data-theme="dark"] header nav a {
+  color: rgba(248, 250, 252, 0.88) !important;
+  background: transparent !important;
+}
+html.dark header nav a:hover, html[data-theme="dark"] header nav a:hover {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+}
+html.dark header nav a.active,
+html.dark header nav a[aria-current="page"],
+html[data-theme="dark"] header nav a.active {
+  color: #060606 !important;
+  background: linear-gradient(135deg, #22d3ee, #8b5cf6) !important;
+  font-weight: 600 !important;
+}
+
+html:not(.dark):not([data-theme="dark"]) header nav a {
+  color: #1e293b !important;
+  background: transparent !important;
+}
+html:not(.dark):not([data-theme="dark"]) header nav a:hover {
+  color: #0f172a !important;
+  background: rgba(124, 58, 237, 0.10) !important;
+}
+html:not(.dark):not([data-theme="dark"]) header nav a.active,
+html:not(.dark):not([data-theme="dark"]) header nav a[aria-current="page"] {
+  color: #ffffff !important;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6) !important;
+  font-weight: 600 !important;
+}
+
+/* 2. PRIMARY & HERO CTA BUTTONS (Fixes invisible "Book a Discovery Call" & "Dashboard") */
+html.dark :is(a.btn-primary, button.btn-primary, button[type="submit"], a[href*="contact"].rounded-xl, a[href*="contact"].rounded-full, a[href*="book"].rounded-xl, a[href*="book"].rounded-full, header a[href*="dashboard"], header a[href*="login"]),
+html[data-theme="dark"] :is(a.btn-primary, button.btn-primary, button[type="submit"], a[href*="contact"].rounded-xl, a[href*="contact"].rounded-full, a[href*="book"].rounded-xl, a[href*="book"].rounded-full, header a[href*="dashboard"], header a[href*="login"]) {
+  background: linear-gradient(135deg, #22d3ee 0%, #6366f1 55%, #8b5cf6 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  font-weight: 600 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25) !important;
+  box-shadow: 0 10px 26px -10px rgba(99, 102, 241, 0.55) !important;
+}
+
+html:not(.dark):not([data-theme="dark"]) :is(a.btn-primary, button.btn-primary, button[type="submit"], a[href*="contact"].rounded-xl, a[href*="contact"].rounded-full, a[href*="book"].rounded-xl, a[href*="book"].rounded-full, header a[href*="dashboard"], header a[href*="login"]) {
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  font-weight: 600 !important;
+  box-shadow: 0 10px 24px -10px rgba(79, 70, 229, 0.45) !important;
+}
+
+/* Secondary / Outline Buttons (like "Explore Live Demos") */
+html.dark :is(a.rounded-xl, a.rounded-full, button.rounded-xl, button.rounded-full):not(.btn-primary):not([type="submit"]):not(header a[href*="dashboard"]):not(header a[href*="login"]),
+html[data-theme="dark"] :is(a.rounded-xl, a.rounded-full, button.rounded-xl, button.rounded-full):not(.btn-primary):not([type="submit"]):not(header a[href*="dashboard"]):not(header a[href*="login"]) {
+  color: #f8fafc !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+}
+
+/* 3. FIX ALL DARK MODE TEXT CONTRAST (Every page, card, stat & label) */
+html.dark :is(h1, h2, h3, h4, h5, h6, strong, b),
+html[data-theme="dark"] :is(h1, h2, h3, h4, h5, h6, strong, b) {
+  color: #ffffff !important;
+}
+html.dark :is(p, span, li, td, label, small),
+html[data-theme="dark"] :is(p, span, li, td, label, small) {
+  color: rgba(241, 245, 249, 0.90);
+}
+html.dark :is(.text-gray-400, .text-slate-400, .text-zinc-400, .text-gray-500, .text-slate-500, .text-muted),
+html[data-theme="dark"] :is(.text-gray-400, .text-slate-400, .text-zinc-400, .text-gray-500, .text-slate-500, .text-muted) {
+  color: #cbd5e1 !important;
+}
+html.dark :is(.text-black, .text-gray-900, .text-slate-900, .text-gray-800, .text-slate-800),
+html[data-theme="dark"] :is(.text-black, .text-gray-900, .text-slate-900, .text-gray-800, .text-slate-800) {
+  color: #f8fafc !important;
+}
+
+/* 4. FIX ALL LIGHT MODE TEXT CONTRAST */
+html:not(.dark):not([data-theme="dark"]) :is(h1, h2, h3, h4, h5, h6, strong, b) {
+  color: #0f172a !important;
+}
+html:not(.dark):not([data-theme="dark"]) :is(.text-white, .text-gray-100, .text-slate-100, .text-gray-200) {
+  color: #0f172a !important;
+}
+/* Keep white text ONLY inside gradient/primary buttons */
+html:not(.dark):not([data-theme="dark"]) :is(.btn-primary, button[type="submit"], header a[href*="dashboard"], header a[href*="login"]) * {
+  color: #ffffff !important;
+}
+html.dark :is(.btn-primary, button[type="submit"], header a[href*="dashboard"], header a[href*="login"]) * {
+  color: #ffffff !important;
+}

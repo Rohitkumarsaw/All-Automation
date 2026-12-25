@@ -74,13 +74,15 @@
 
     <!-- Bottom Copyright Bar -->
     <div class="pt-5 border-t border-black/10 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-muted">
-      <div>&copy; <?= date('Y') ?> <?= e($SITE_NAME ?? 'All Automation') ?>. All rights reserved.</div>
+      <div>&copy; <?= 2027 ?> <?= e($SITE_NAME ?? 'All Automation') ?>. All rights reserved.</div>
       <div class="flex items-center gap-4"><a href="/privacy.php" class="hover:underline">Privacy Policy</a><a href="/terms.php" class="hover:underline">Terms of Service</a></div>
     </div>
   </div>
 </footer>
 
-<script src="/assets/js/main.js?v=1797664087" defer></script>
+<script src="/assets/js/main.js?v=17" defer></script>
 <?php require_once __DIR__ . '/bottom_nav.php'; ?>
+<script type="module" src="/assets/js/light-aurora.js?v=6"></script>
+<script type="module" src="/assets/js/dark-3d-engine.js?v=6"></script>
 </body>
 </html>
